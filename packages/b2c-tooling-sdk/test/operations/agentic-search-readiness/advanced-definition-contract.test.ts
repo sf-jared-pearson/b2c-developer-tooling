@@ -63,14 +63,14 @@ describe('operations/agentic-search-readiness/advanced-definition-contract', () 
 
     it('keeps the partner error codes and Business Manager steps of the advanced definitions', () => {
       const expectedCodes: Record<string, string> = {
-        'SRC-ATTR-TYPE': 'attribute_type_mismatch',
-        'SRC-ATTR-ALLOWED': 'attribute_enum_value_invalid',
-        'SRC-ATTR-BOUNDS': 'attribute_constraint_mismatch',
-        'SRC-ATTR-PATTERN': 'attribute_pattern_mismatch',
-        'SRC-ATTR-REQUIRED': 'required_attribute_value_missing',
-        'SRC-CONFIG-REFINEMENT': 'refinement_settings_invalid',
-        'SRC-CONFIG-SORT': 'sorting_settings_invalid',
-        'SRC-CONFIG-SORT-REFERENCE': 'sorting_reference_missing',
+        'SRC-ATTR-TYPE': 'invalid_numeric_type',
+        'SRC-ATTR-ALLOWED': 'attribute_value_not_allowed',
+        'SRC-ATTR-BOUNDS': 'attribute_value_out_of_bounds',
+        'SRC-ATTR-PATTERN': 'attribute_value_pattern_mismatch',
+        'SRC-ATTR-REQUIRED': 'attribute_required_missing',
+        'SRC-CONFIG-REFINEMENT': 'config_refinement_invalid',
+        'SRC-CONFIG-SORT': 'config_sort_invalid',
+        'SRC-CONFIG-SORT-REFERENCE': 'config_sort_reference',
       };
       expect(new Set(Object.keys(expectedCodes))).to.deep.equal(ADVANCED_IDS);
       for (const [id, code] of Object.entries(expectedCodes)) {

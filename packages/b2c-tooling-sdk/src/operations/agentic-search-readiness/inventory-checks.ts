@@ -11,18 +11,18 @@
 import {activationDate} from './activation-checks.js';
 import {compareInstants, instantFromDate} from './bm-datetime.js';
 import {
-  SRC_INV_001,
-  SRC_INV_002,
-  SRC_INV_003,
-  SRC_INV_004,
-  SRC_INV_005,
-  SRC_PRICE_001,
-  SRC_PRICE_002,
-  SRC_PRICE_003,
-  SRC_PRICE_004,
-  SRC_PRICE_005,
-  SRC_PRICE_006,
-  SRC_PRICE_008,
+  INVENTORY_DUPLICATE_RECORDS,
+  INVENTORY_MISSING_ID,
+  INVALID_QUANTITY_TYPE,
+  INVENTORY_AVAILABILITY_INVALID_BOOL,
+  INVENTORY_EMPTY_BLACKOUT,
+  NEGATIVE_PRICE,
+  PRICE_TIER_QTY_INVALID,
+  PRICE_CURRENCY_INVALID,
+  PRICE_DUPLICATE_ENTRY,
+  PRICE_PARENT_CYCLE,
+  PRICE_PARENT_MISSING,
+  PRICE_BASE_QTY_ONE_MISSING,
 } from './check-definitions.js';
 import {codePointLength, repr, sortedStrings, strip, tupleKey, unique} from './compat.js';
 import {compareDecimal, decimalKey, parseDecimal, type Decimal} from './decimal.js';
@@ -219,7 +219,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     }
   }
   checks.push(
-    createResult(SRC_INV_001, duplicates, {
+    createResult(INVENTORY_DUPLICATE_RECORDS, duplicates, {
       missingInputs: recordsMissing,
       available: present && (recordsMissing.length === 0 || duplicates.length > 0),
       unavailable: recordsUnavailable,
@@ -244,7 +244,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     });
   }
   checks.push(
-    createResult(SRC_INV_002, emptyIds, {
+    createResult(INVENTORY_MISSING_ID, emptyIds, {
       missingInputs: recordsMissing,
       available: present && (recordsMissing.length === 0 || emptyIds.length > 0),
       unavailable: recordsUnavailable,
@@ -273,7 +273,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     });
   }
   checks.push(
-    createResult(SRC_INV_003, invalidNumbers, {
+    createResult(INVALID_QUANTITY_TYPE, invalidNumbers, {
       missingInputs: recordsMissing,
       available: present && (recordsMissing.length === 0 || invalidNumbers.length > 0),
       unavailable: recordsUnavailable,
@@ -308,7 +308,11 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     });
   }
   checks.push(
-    createResult(SRC_INV_004, invalidFlags, {missingInputs, available: present, metrics: invalidFlagMetrics}),
+    createResult(INVENTORY_AVAILABILITY_INVALID_BOOL, invalidFlags, {
+      missingInputs,
+      available: present,
+      metrics: invalidFlagMetrics,
+    }),
   );
 
   // SRC-INV-005
@@ -331,7 +335,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
       : [];
   const stockDefaultKnown = selected !== null && BOOLEAN_FLAGS.has(selected.defaultInstock.toLowerCase());
   checks.push(
-    createResult(SRC_INV_005, emptyDefaultFalse, {
+    createResult(INVENTORY_EMPTY_BLACKOUT, emptyDefaultFalse, {
       missingInputs:
         selectedMissing.length > 0
           ? selectedMissing
@@ -379,7 +383,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     });
   }
   checks.push(
-    createResult(SRC_PRICE_001, malformed, {
+    createResult(NEGATIVE_PRICE, malformed, {
       missingInputs: [
         ...missing,
         ...(unknownRepresentation ? ['A price representation outside amount/percentage needs an adapter'] : []),
@@ -411,7 +415,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     });
   }
   checks.push(
-    createResult(SRC_PRICE_002, quantities, {
+    createResult(PRICE_TIER_QTY_INVALID, quantities, {
       missingInputs:
         missing.length > 0
           ? missing
@@ -438,7 +442,11 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     }
   }
   checks.push(
-    createResult(SRC_PRICE_003, currencies, {missingInputs: missing, available: present, metrics: currenciesMetrics}),
+    createResult(PRICE_CURRENCY_INVALID, currencies, {
+      missingInputs: missing,
+      available: present,
+      metrics: currenciesMetrics,
+    }),
   );
 
   // SRC-PRICE-004
@@ -467,7 +475,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     });
   }
   checks.push(
-    createResult(SRC_PRICE_004, repeatedEntries, {
+    createResult(PRICE_DUPLICATE_ENTRY, repeatedEntries, {
       missingInputs: missing,
       available: present,
       metrics: repeatedMetrics,
@@ -500,7 +508,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     }
   }
   checks.push(
-    createResult(SRC_PRICE_005, sortedStrings(cycles), {
+    createResult(PRICE_PARENT_CYCLE, sortedStrings(cycles), {
       missingInputs: cycleMissing,
       available: present && (ambiguous.length === 0 || cycles.size > 0),
     }),
@@ -512,7 +520,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
       .filter((book) => book.parentId && !idCounts.has(book.parentId))
       .map((book) => `${book.pricebookId}: parent ${book.parentId}`),
   );
-  checks.push(createResult(SRC_PRICE_006, unresolved, {missingInputs: missing, available: present}));
+  checks.push(createResult(PRICE_PARENT_MISSING, unresolved, {missingInputs: missing, available: present}));
 
   // SRC-PRICE-008
   const timestamp = instantFromDate(options.startedAt);
@@ -624,7 +632,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     }
   }
   checks.push(
-    createResult(SRC_PRICE_008, missingAmounts, {
+    createResult(PRICE_BASE_QTY_ONE_MISSING, missingAmounts, {
       missingInputs: coverageMissing,
       available: present && (coverageMissing.length === 0 || missingAmounts.length > 0),
       metrics: present ? coverageMetrics : undefined,

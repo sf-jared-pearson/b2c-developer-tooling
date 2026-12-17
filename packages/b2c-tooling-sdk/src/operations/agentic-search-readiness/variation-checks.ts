@@ -15,11 +15,11 @@
 import {getOrCreate, repr, sortedStrings, strip, tupleKey, unique} from './compat.js';
 import {
   CHECK_DEFINITIONS,
-  SRC_VAR_COMBINATION_DUPLICATE,
-  SRC_VAR_DEFINITION,
-  SRC_VAR_GROUP_MISMATCH,
-  SRC_VAR_VALUE_INVALID,
-  SRC_VAR_VALUE_MISSING,
+  VARIATION_COMBINATION_DUPLICATE,
+  VARIATION_DEFINITION_INVALID,
+  VARIATION_GROUP_MISMATCH,
+  VARIATION_VALUE_INVALID,
+  VARIATION_VALUE_MISSING,
 } from './check-definitions.js';
 import {
   CheckResult,
@@ -523,16 +523,18 @@ export function runVariationChecks(dataset: Dataset): CheckResult[] {
     }
   }
   return [
-    createResult(SRC_VAR_DEFINITION, definitionFindings, definitionGaps, definitionMetrics, {scopeNotes}),
-    createResult(SRC_VAR_VALUE_MISSING, valueMissingFindings, valueMissingGaps, valueMissingMetrics, {scopeNotes}),
-    createResult(SRC_VAR_VALUE_INVALID, valueInvalidFindings, valueInvalidGaps, valueInvalidMetrics, {scopeNotes}),
+    createResult(VARIATION_DEFINITION_INVALID, definitionFindings, definitionGaps, definitionMetrics, {scopeNotes}),
+    createResult(VARIATION_VALUE_MISSING, valueMissingFindings, valueMissingGaps, valueMissingMetrics, {scopeNotes}),
+    createResult(VARIATION_VALUE_INVALID, valueInvalidFindings, valueInvalidGaps, valueInvalidMetrics, {scopeNotes}),
     createResult(
-      SRC_VAR_COMBINATION_DUPLICATE,
+      VARIATION_COMBINATION_DUPLICATE,
       combinationDuplicateFindings,
       combinationDuplicateGaps,
       combinationDuplicateMetrics,
       {findingStatus: 'review', scopeNotes},
     ),
-    createResult(SRC_VAR_GROUP_MISMATCH, groupMismatchFindings, groupMismatchGaps, groupMismatchMetrics, {scopeNotes}),
+    createResult(VARIATION_GROUP_MISMATCH, groupMismatchFindings, groupMismatchGaps, groupMismatchMetrics, {
+      scopeNotes,
+    }),
   ];
 }

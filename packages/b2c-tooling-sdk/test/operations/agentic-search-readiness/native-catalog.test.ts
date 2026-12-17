@@ -10,7 +10,7 @@ import {
   checkContentField,
   runCatalogChecks,
 } from '../../../src/operations/agentic-search-readiness/catalog-checks.js';
-import {SRC_CONTENT_NAME} from '../../../src/operations/agentic-search-readiness/check-definitions.js';
+import {PRODUCT_NAME_MISSING} from '../../../src/operations/agentic-search-readiness/check-definitions.js';
 import {
   createCatalog,
   createDataset,
@@ -219,7 +219,7 @@ describe('search-readiness native catalog checks', () => {
         product('offline', {online: {default: 'false'}}),
       ]),
     );
-    const result = checkContentField(scope, SRC_CONTENT_NAME, 'display-name', {
+    const result = checkContentField(scope, PRODUCT_NAME_MISSING, 'display-name', {
       siteId: 'site',
       missingInputs: [],
       blocking: [],

@@ -4,6 +4,7 @@
  * For full license text, see the license.txt file in the repo root or http://www.apache.org/licenses/LICENSE-2.0
  */
 import {expect} from 'chai';
+import * as definitions from '../../../src/operations/agentic-search-readiness/check-definitions.js';
 import {CHECK_DEFINITIONS} from '../../../src/operations/agentic-search-readiness/check-definitions.js';
 import {runCatalogChecks} from '../../../src/operations/agentic-search-readiness/catalog-checks.js';
 import {
@@ -19,8 +20,70 @@ import {
   type CheckDefinition,
 } from '../../../src/operations/agentic-search-readiness/model.js';
 import {GROUPS} from '../../../src/operations/agentic-search-readiness/priorities.js';
+import {findingRows} from '../../../src/operations/agentic-search-readiness/reporting.js';
 
 const STARTED_AT = new Date(Date.UTC(2026, 10, 17));
+const CANONICAL_CODES: Record<string, string> = {
+  'SRC-CONTENT-REPEATED-NAME': 'description_equals_name',
+  'SRC-CONTENT-PLACEHOLDER': 'content_placeholder',
+  'SRC-CONTENT-MEDIA-ONLY': 'content_media_only',
+  'SRC-ID-EMPTY': 'missing_id',
+  'SRC-ID-WHITESPACE': 'invalid_id_format',
+  'SRC-ID-DUPLICATE': 'id_duplicate',
+  'SRC-ATTR-TYPE': 'invalid_numeric_type',
+  'SRC-ATTR-ALLOWED': 'attribute_value_not_allowed',
+  'SRC-ATTR-BOUNDS': 'attribute_value_out_of_bounds',
+  'SRC-ATTR-PATTERN': 'attribute_value_pattern_mismatch',
+  'SRC-ATTR-REQUIRED': 'attribute_required_missing',
+  'SRC-CONFIG-REFINEMENT': 'config_refinement_invalid',
+  'SRC-CONFIG-SORT': 'config_sort_invalid',
+  'SRC-CONFIG-SORT-REFERENCE': 'config_sort_reference',
+  'SRC-FLAG-ONLINE': 'flag_online_invalid_bool',
+  'SRC-FLAG-SEARCHABLE': 'flag_searchable_invalid_bool',
+  'SRC-LINK-SELF': 'link_self_reference',
+  'SRC-LINK-DUPLICATE': 'link_duplicate_reference',
+  'SRC-LINK-CYCLE': 'variation_graph_cycle',
+  'SRC-LINK-VARIANT-MISSING': 'orphan_variant',
+  'SRC-LINK-COMPONENT-MISSING': 'link_component_missing',
+  'SRC-CATEGORY-DUPLICATE': 'category_duplicate',
+  'SRC-CATEGORY-UNKNOWN': 'category_unknown',
+  'SRC-CATEGORY-PRODUCT-UNKNOWN': 'category_product_unknown',
+  'SRC-CATEGORY-REQUIRED': 'category_missing_unknown',
+  'SRC-CONTENT-NAME': 'product_name_missing',
+  'SRC-CONTENT-SHORT': 'content_short_description_coverage',
+  'SRC-CONTENT-LONG': 'content_long_description_coverage',
+  'SRC-IMAGE-REQUIRED': 'missing_image_url',
+  'SRC-IMAGE-PATH': 'image_bad_scheme',
+  'SRC-IMAGE-COMPATIBILITY': 'image_missing_extension',
+  'SRC-SORT-VALUES': 'sort_attr_missing',
+  'SRC-ID-INTERNAL-WHITESPACE': 'id_whitespace',
+  'SRC-ID-EMOJI': 'id_emoji',
+  'SRC-ID-CONTROL': 'id_control_char',
+  'SRC-ID-NON-ASCII': 'id_non_ascii',
+  'SRC-INV-001': 'inventory_duplicate_records',
+  'SRC-INV-002': 'inventory_missing_id',
+  'SRC-INV-003': 'invalid_quantity_type',
+  'SRC-INV-004': 'inventory_availability_invalid_bool',
+  'SRC-INV-005': 'inventory_empty_blackout',
+  'SRC-PRICE-001': 'negative_price',
+  'SRC-PRICE-002': 'price_tier_qty_invalid',
+  'SRC-PRICE-003': 'price_currency_invalid',
+  'SRC-PRICE-004': 'price_duplicate_entry',
+  'SRC-PRICE-005': 'price_parent_cycle',
+  'SRC-PRICE-006': 'price_parent_missing',
+  'SRC-PRICE-008': 'price_base_qty_one_missing',
+  'SRC-VAR-DEFINITION': 'variation_definition_invalid',
+  'SRC-VAR-VALUE-MISSING': 'variation_value_missing',
+  'SRC-VAR-VALUE-INVALID': 'variation_value_invalid',
+  'SRC-VAR-COMBINATION-DUPLICATE': 'variation_combination_duplicate',
+  'SRC-VAR-GROUP-MISMATCH': 'variation_group_mismatch',
+  'SRC-ACTIVATION-DATE': 'activation_date_invalid',
+  'SRC-ACTIVATION-ORDER': 'activation_order_invalid',
+  'SRC-ACTIVATION-TIMING': 'activation_timing_excluded',
+  'SRC-PRICE-ACTIVATION-FLAG': 'price_activation_flag_invalid',
+  'SRC-PRICE-ACTIVATION-DATE': 'price_activation_date_invalid',
+  'SRC-PRICE-ACTIVATION-ORDER': 'price_activation_order_invalid',
+};
 
 function definitionFor(id: string): CheckDefinition {
   return CHECK_DEFINITIONS.get(id)!;
@@ -28,6 +91,54 @@ function definitionFor(id: string): CheckDefinition {
 
 describe('operations/agentic-search-readiness/check-definitions', () => {
   describe('CheckDefinitionTests', () => {
+    it('registers all 59 canonical error codes without changing validation IDs', () => {
+      expect(
+        Object.fromEntries([...CHECK_DEFINITIONS].map(([id, definition]) => [id, definition.errorCode])),
+      ).to.deep.equal(CANONICAL_CODES);
+      expect(CHECK_DEFINITIONS.size).to.equal(59);
+    });
+
+    it('exports each registered definition under its uppercase canonical error code', () => {
+      for (const [id, code] of Object.entries(CANONICAL_CODES)) {
+        expect(definitions, id).to.have.property(code.toUpperCase(), definitionFor(id));
+      }
+    });
+
+    it('keeps every registered error code unique', () => {
+      const codes = [...CHECK_DEFINITIONS.values()].map((definition) => definition.errorCode);
+      expect(new Set(codes).size).to.equal(codes.length);
+    });
+
+    it('reports canonical error_code values for every registered check', () => {
+      const rows = findingRows({
+        checks: [...CHECK_DEFINITIONS.values()].map((definition) =>
+          new CheckResult({definition, status: 'review', description: 'Observed finding'}).toJson(),
+        ),
+      });
+
+      expect(Object.fromEntries(rows.map((row) => [row.validation_id, row.error_code]))).to.deep.equal(CANONICAL_CODES);
+    });
+
+    it('reports distinct canonical codes for short and long description coverage', () => {
+      const checks = runCatalogChecks(
+        createDataset({
+          catalogs: [
+            createCatalog({
+              catalogId: 'store',
+              source: 'catalog.xml',
+              products: [createProduct({productId: 'sku', source: 'catalog.xml', catalogId: 'store'})],
+            }),
+          ],
+        }),
+      ).filter((check) => ['SRC-CONTENT-SHORT', 'SRC-CONTENT-LONG'].includes(check.validationId));
+      const rows = findingRows({checks: checks.map((check) => check.toJson())});
+
+      expect(Object.fromEntries(rows.map((row) => [row.validation_id, row.error_code]))).to.deep.equal({
+        'SRC-CONTENT-SHORT': 'content_short_description_coverage',
+        'SRC-CONTENT-LONG': 'content_long_description_coverage',
+      });
+    });
+
     it('JSON uses the result description instead of a summary', () => {
       const definition = definitionFor('SRC-CONTENT-REPEATED-NAME');
       const result = new CheckResult({
@@ -125,7 +236,7 @@ describe('operations/agentic-search-readiness/check-definitions', () => {
         description: "A product description repeats the product's name in the same locale.",
         recommendation:
           'Review the description field in Business Manager. Update the description to include details about the product.',
-        errorCode: 'description_repeats_name',
+        errorCode: 'description_equals_name',
         steps: [
           'Find the product in Business Manager and review the description.',
           'Update the description to include details about the product.',

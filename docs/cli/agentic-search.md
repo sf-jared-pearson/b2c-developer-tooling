@@ -113,6 +113,8 @@ The report directory holds:
 | `checks.csv` | One row per check: status, severity, and counts |
 | `affected-products.csv` | Every affected item per check. Written only when a check has affected items. |
 
+Finding rows use the canonical `error_code`. Short and long description checks have distinct codes: `content_short_description_coverage` and `content_long_description_coverage`. Validation IDs are unchanged and remain the values used with `--check` (for example, `SRC-CONTENT-SHORT` and `SRC-CONTENT-LONG`).
+
 Each check is **failed** or **to review** (flagged, with BLOCKING or WARNING severity), **passed**, **not applicable** (nothing in the data it applies to), or **not assessed** (an export, a setting, or a business decision it needs is missing, or named items stopped it). A check that was not assessed is neither a pass nor a fail.
 
 A review that completes with no flagged checks is not a launch approval. The exports cannot show customer intent, such as launch languages or which products must be in stock, and a passed check says nothing about data that was not supplied.
