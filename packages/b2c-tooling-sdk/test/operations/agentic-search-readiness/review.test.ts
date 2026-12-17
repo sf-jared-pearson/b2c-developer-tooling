@@ -103,7 +103,7 @@ describe('operations/agentic-search-readiness/review', () => {
   }
 
   function checksOf(result: Result, id: string): Result['checks'][number] {
-    return result.checks.find((row) => row.validation_id === id)!;
+    return result.checks.find((row) => row.error_code === id)!;
   }
 
   describe('reviewExports', () => {
@@ -126,7 +126,7 @@ describe('operations/agentic-search-readiness/review', () => {
       bundle({catalog: CATALOG.replace('<online-flag>true', '<online-flag>wrong')});
       const output = report();
       await reviewExports([path.join(exports, 'catalog.xml')], {output, startedAt: STARTED_AT});
-      const check = checksOf(readResult(output), 'SRC-FLAG-ONLINE');
+      const check = checksOf(readResult(output), 'flag_online_invalid_bool');
       expect(check.status).to.equal('failed');
       expect(JSON.stringify(check.findings)).to.include('P');
     });
@@ -181,7 +181,7 @@ describe('operations/agentic-search-readiness/review', () => {
       bundle({sites: ['US', 'CA']});
       const output = report();
       const {report: result} = await reviewExports([exports], {output});
-      const content = result.checks.find((row) => row.validation_id === 'SRC-CONTENT-NAME')!;
+      const content = result.checks.find((row) => row.error_code === 'product_name_missing')!;
       expect(content.status).to.equal('not_assessed');
       expect(result).to.not.have.property('requirements');
       expect(result.site_id).to.equal(null);
@@ -211,7 +211,7 @@ describe('operations/agentic-search-readiness/review', () => {
       expect(result.site_id).to.equal('US');
       expect(result.measurements.catalogs).to.equal(1);
       expect(result.measurements.product_definitions).to.equal(1);
-      expect(checksOf(result, 'SRC-ID-WHITESPACE').affected_scope!.catalog_ids).to.deep.equal(['store']);
+      expect(checksOf(result, 'invalid_id_format').affected_scope!.catalog_ids).to.deep.equal(['store']);
     });
 
     it('rejects an internal wrapped catalog without customer data corrections', async () => {
@@ -303,11 +303,11 @@ describe('operations/agentic-search-readiness/review', () => {
       const catalog = path.join(exports, 'catalog.xml');
       const first = report('first');
       await reviewExports([catalog], {output: first});
-      expect(checksOf(readResult(first), 'SRC-FLAG-ONLINE').status).to.equal('failed');
+      expect(checksOf(readResult(first), 'flag_online_invalid_bool').status).to.equal('failed');
       fs.writeFileSync(catalog, CATALOG);
       const second = report('second');
       await reviewExports([catalog], {output: second});
-      expect(checksOf(readResult(second), 'SRC-FLAG-ONLINE').status).to.equal('passed');
+      expect(checksOf(readResult(second), 'flag_online_invalid_bool').status).to.equal('passed');
       expect(fs.statSync(path.join(first, 'results.json')).isFile()).to.equal(true);
     });
 
@@ -368,6 +368,43 @@ describe('operations/agentic-search-readiness/review', () => {
   });
 
   describe('readReport', () => {
+    const invalidChecks: Array<[string, unknown]> = [
+      ['null check', null],
+      ['string check', 'missing_id'],
+      ['number check', 42],
+      ['boolean check', false],
+      ['array check', []],
+      ['missing code', {}],
+      ['numeric code', {error_code: 42}],
+      ['null code', {error_code: null}],
+      ['empty code', {error_code: ''}],
+      ['whitespace code', {error_code: ' \t\n'}],
+      ['legacy-only check', {['validation' + '_id']: 'old_check', status: 'failed'}],
+    ];
+
+    for (const [name, check] of invalidChecks) {
+      it(`rejects a report containing a ${name}`, async () => {
+        const file = path.join(root, 'results.json');
+        fs.writeFileSync(file, JSON.stringify({schema_version: 1, checks: [{error_code: 'missing_id'}, check]}));
+
+        const error = await inputError(readReport(file));
+        expect(error.errors).to.deep.equal([
+          {
+            source: file,
+            code: 'invalid_report',
+            detail: 'Every report check must be an object with a non-empty error_code string.',
+          },
+        ]);
+      });
+    }
+
+    it('accepts non-empty error codes without requiring registry membership', async () => {
+      const file = path.join(root, 'results.json');
+      const value = {schema_version: 1, checks: [{error_code: 'future_check'}]};
+      fs.writeFileSync(file, JSON.stringify(value));
+      expect(await readReport(file)).to.deep.equal(value);
+    });
+
     it('reads results.json from a report directory or the file itself', async () => {
       bundle();
       const output = report();

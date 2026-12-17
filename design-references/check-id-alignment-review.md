@@ -4,7 +4,9 @@
 
 The explicit identifier mapping is complete: all 59 registered code definitions map to 58 spreadsheet rows. There are no code-only definitions. The spreadsheet contains 221 check rows, of which 163 are spreadsheet-only under the matching rule below. Identifier alignment does not establish identical behavior; four important semantic caveats are recorded below.
 
-This report records the identifier alignment implemented alongside it. Constants, error codes, references, tests, and documentation were updated; validation IDs, check behavior, and spreadsheet content were not changed.
+Historical review: the legacy mapping tables below preserve the original spreadsheet comparison. Validation IDs have since been removed; canonical error codes now identify checks throughout the SDK, reports, and CLI `--check` option.
+
+This report records the identifier alignment implemented alongside it. Constants, error codes, references, tests, and documentation were updated; validation IDs, check behavior, and spreadsheet content were not changed at the time of that review.
 
 ## Scope and Method
 

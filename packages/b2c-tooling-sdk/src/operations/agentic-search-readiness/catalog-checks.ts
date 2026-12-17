@@ -306,8 +306,8 @@ function identifierCompatibilityChecks(products: Product[]): CheckResult[] {
   ];
   const basis =
     'Unique nonempty product IDs inspected in the supplied catalog definitions; references are not definitions and repeated IDs are counted once. This is a source compatibility check, not a measured downstream join.';
-  const metrics = new Map(rules.map(([definition]) => [definition.validationId, new ScopeMetrics({basis})]));
-  const examplesByValidationId = new Map(rules.map(([definition]) => [definition.validationId, new Set<string>()]));
+  const metrics = new Map(rules.map(([definition]) => [definition.errorCode, new ScopeMetrics({basis})]));
+  const examplesByErrorCode = new Map(rules.map(([definition]) => [definition.errorCode, new Set<string>()]));
   const occurrences = new Map<string, number>();
   for (const product of products) {
     const raw = product.productId;
@@ -317,11 +317,11 @@ function identifierCompatibilityChecks(products: Product[]): CheckResult[] {
     const controls = new Set(characters.filter((c) => isControlCharacter(c)));
     const joiners = emoji.size > 0 ? '\u200d\ufe0e\ufe0f' : '';
     const found = new Map<string, Set<string>>([
-      ['SRC-ID-INTERNAL-WHITESPACE', new Set([...strip(raw)].filter((c) => ' \t\n\r'.includes(c)))],
-      ['SRC-ID-EMOJI', emoji],
-      ['SRC-ID-CONTROL', controls],
+      ['id_whitespace', new Set([...strip(raw)].filter((c) => ' \t\n\r'.includes(c)))],
+      ['id_emoji', emoji],
+      ['id_control_char', controls],
       [
-        'SRC-ID-NON-ASCII',
+        'id_non_ascii',
         new Set(
           characters.filter(
             (c) => c.codePointAt(0)! > 0x7f && !emoji.has(c) && !controls.has(c) && !(joiners && joiners.includes(c)),
@@ -340,12 +340,12 @@ function identifierCompatibilityChecks(products: Product[]): CheckResult[] {
       if (values.size === 0) continue;
       occurrences.set(key, (occurrences.get(key) ?? 0) + 1);
       let description: string;
-      if (key === 'SRC-ID-INTERNAL-WHITESPACE') {
+      if (key === 'id_whitespace') {
         description = `contains ${sortedStrings(values)
           .map((c) => WHITESPACE_LABELS[c])
           .join(', ')}`;
       } else {
-        const fallback = key === 'SRC-ID-CONTROL' ? 'control character' : 'unnamed character';
+        const fallback = key === 'id_control_char' ? 'control character' : 'unnamed character';
         description = sortedStrings(values)
           .map((c) => {
             const code = c.codePointAt(0)!;
@@ -353,13 +353,13 @@ function identifierCompatibilityChecks(products: Product[]): CheckResult[] {
           })
           .join(', ');
       }
-      examplesByValidationId.get(key)!.add(`${label(product)}: raw ID=${repr(raw)}; ${description}`);
+      examplesByErrorCode.get(key)!.add(`${label(product)}: raw ID=${repr(raw)}; ${description}`);
       metrics.get(key)!.flag(raw, context);
     }
   }
   return rules.map(([definition, findingState]) => {
-    const key = definition.validationId;
-    const examples = sortedStrings(examplesByValidationId.get(key)!);
+    const key = definition.errorCode;
+    const examples = sortedStrings(examplesByErrorCode.get(key)!);
     const state: CheckStatus =
       examples.length > 0 ? findingState : metrics.get(key)!.assessed.size > 0 ? 'passed' : 'not_applicable';
     const description =
@@ -1207,9 +1207,9 @@ export function runCatalogChecks(dataset: Dataset): CheckResult[] {
 
   if (sourceDescriptionObservationMode(dataset)) {
     const observations = new Map(
-      sourceDescriptionObservations(catalogs).map((check) => [check.validationId, blockResult(check, catalogGap)]),
+      sourceDescriptionObservations(catalogs).map((check) => [check.errorCode, blockResult(check, catalogGap)]),
     );
-    checks = checks.map((check) => observations.get(check.validationId) ?? check);
+    checks = checks.map((check) => observations.get(check.errorCode) ?? check);
   }
 
   // MISSING_IMAGE_URL
@@ -1309,8 +1309,8 @@ export function runCatalogChecks(dataset: Dataset): CheckResult[] {
   // SORT_ATTR_MISSING
   checks.push(blockResult(checkSortValues(dataset), [...catalogGap, ...scopeMissing]));
 
-  if (checks.length !== new Set(checks.map((check) => check.validationId)).size) {
-    throw new Error('Catalog checks produced duplicate validation IDs.');
+  if (checks.length !== new Set(checks.map((check) => check.errorCode)).size) {
+    throw new Error('Catalog checks produced duplicate error codes.');
   }
   return checks;
 }

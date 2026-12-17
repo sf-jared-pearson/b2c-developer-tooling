@@ -171,7 +171,7 @@ export function createResult(
   });
 }
 
-/** Runs the five inventory checks (SRC-INV-001 to SRC-INV-005). */
+/** Runs the five inventory checks. */
 export function runInventoryChecks(dataset: Dataset): CheckResult[] {
   const checks: CheckResult[] = [];
   const lists = dataset.inventories;
@@ -195,7 +195,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     ? 'Inventory records could not be assessed because the supplied export is missing its records section.'
     : 'Required source inputs were not supplied.';
 
-  // SRC-INV-001
+  // inventory_duplicate_records
   const duplicates: string[] = [];
   const duplicateMetrics = new ScopeMetrics({
     unit: 'inventory_product_ids',
@@ -227,7 +227,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     }),
   );
 
-  // SRC-INV-002
+  // inventory_missing_id
   const emptyIds: string[] = [];
   const emptyIdMetrics = new ScopeMetrics({
     unit: 'inventory_records',
@@ -252,7 +252,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     }),
   );
 
-  // SRC-INV-003
+  // invalid_quantity_type
   const invalidNumbers: string[] = [];
   const invalidNumberMetrics = new ScopeMetrics({
     unit: 'inventory_records',
@@ -281,7 +281,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     }),
   );
 
-  // SRC-INV-004
+  // inventory_availability_invalid_bool
   const invalidFlags: string[] = [];
   const invalidFlagMetrics = new ScopeMetrics({
     unit: 'inventory_settings',
@@ -315,7 +315,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
     }),
   );
 
-  // SRC-INV-005
+  // inventory_empty_blackout
   const site = scopeSite(dataset);
   const listId = site ? site.inventoryListId : '';
   const matches = listId ? lists.filter((item) => item.listId === listId) : [];
@@ -350,7 +350,7 @@ export function runInventoryChecks(dataset: Dataset): CheckResult[] {
   return checks;
 }
 
-/** Runs the pricebook checks (SRC-PRICE-001 to SRC-PRICE-006 and SRC-PRICE-008). */
+/** Runs the seven pricebook checks. */
 export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date}): CheckResult[] {
   const checks: CheckResult[] = [];
   const priceBooks = dataset.pricebooks;
@@ -360,7 +360,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     : ["Download the relevant books and their parents using Business Manager's Price Books Export."];
   const entriesOf = (book: Pricebook): Array<Partial<PricebookEntry>> => book.entries;
 
-  // SRC-PRICE-001
+  // negative_price
   const malformed: string[] = [];
   const malformedMetrics = new ScopeMetrics({
     unit: 'price_entries',
@@ -393,7 +393,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     }),
   );
 
-  // SRC-PRICE-002
+  // price_tier_qty_invalid
   const quantities: string[] = [];
   const quantitiesMetrics = new ScopeMetrics({
     unit: 'price_entries',
@@ -427,7 +427,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     }),
   );
 
-  // SRC-PRICE-003
+  // price_currency_invalid
   const currencies: string[] = [];
   const currenciesMetrics = new ScopeMetrics({
     unit: 'pricebooks',
@@ -449,7 +449,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     }),
   );
 
-  // SRC-PRICE-004
+  // price_duplicate_entry
   const repeatedEntries: string[] = [];
   const repeatedMetrics = new ScopeMetrics({
     unit: 'price_entries',
@@ -482,7 +482,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     }),
   );
 
-  // SRC-PRICE-005
+  // price_parent_cycle
   const idCounts = new Map<string, number>();
   for (const book of priceBooks) idCounts.set(book.pricebookId, (idCounts.get(book.pricebookId) ?? 0) + 1);
   const byId = new Map<string, Pricebook>();
@@ -514,7 +514,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     }),
   );
 
-  // SRC-PRICE-006
+  // price_parent_missing
   const unresolved = sortedStrings(
     priceBooks
       .filter((book) => book.parentId && !idCounts.has(book.parentId))
@@ -522,7 +522,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
   );
   checks.push(createResult(PRICE_PARENT_MISSING, unresolved, {missingInputs: missing, available: present}));
 
-  // SRC-PRICE-008
+  // price_base_qty_one_missing
   const timestamp = instantFromDate(options.startedAt);
   const coverageMissing = [...missing];
   if (ambiguous.length > 0) {

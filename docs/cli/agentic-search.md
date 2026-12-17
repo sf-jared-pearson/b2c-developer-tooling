@@ -33,7 +33,7 @@ b2c agentic-search readiness check ./exports/round-1 --site-id RefArch --output 
 
 # 4. Read the results
 b2c agentic-search readiness show ./reports/round-1
-b2c agentic-search readiness show ./reports/round-1 --check SRC-IMAGE-REQUIRED
+b2c agentic-search readiness show ./reports/round-1 --check missing_image_url
 ```
 
 The `b2c-agentic-search-readiness` agent skill walks through the same steps, including the Business Manager screens for exporting by hand. See [Agent Skills](/guide/agent-skills).
@@ -113,7 +113,7 @@ The report directory holds:
 | `checks.csv` | One row per check: status, severity, and counts |
 | `affected-products.csv` | Every affected item per check. Written only when a check has affected items. |
 
-Finding rows use the canonical `error_code`. Short and long description checks have distinct codes: `content_short_description_coverage` and `content_long_description_coverage`. Validation IDs are unchanged and remain the values used with `--check` (for example, `SRC-CONTENT-SHORT` and `SRC-CONTENT-LONG`).
+Each check is identified by its canonical `error_code` in JSON and CSV reports and by the same error code with `--check`. Short and long description checks have distinct codes: `content_short_description_coverage` and `content_long_description_coverage`.
 
 Each check is **failed** or **to review** (flagged, with BLOCKING or WARNING severity), **passed**, **not applicable** (nothing in the data it applies to), or **not assessed** (an export, a setting, or a business decision it needs is missing, or named items stopped it). A check that was not assessed is neither a pass nor a fail.
 
@@ -153,7 +153,7 @@ In addition to [global flags](./index#global-flags):
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--check` | Show the details of this check (validation ID, for example `SRC-IMAGE-REQUIRED`) | |
+| `--check` | Show the details of this check (error code, for example `missing_image_url`) | |
 
 ### Output
 

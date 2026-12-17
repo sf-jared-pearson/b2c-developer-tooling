@@ -36,7 +36,7 @@ import {buildSourceScope} from './source-scope.js';
 const TRUE_FLAGS = new Set(['true', '1']);
 const FALSE_FLAGS = new Set(['false', '0']);
 
-/** The activation checks' definitions, by validation ID. */
+/** The activation checks' definitions, by canonical error code. */
 export const GUIDANCE_ADDITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
   [
     ACTIVATION_DATE_INVALID,
@@ -45,7 +45,7 @@ export const GUIDANCE_ADDITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
     PRICE_ACTIVATION_FLAG_INVALID,
     PRICE_ACTIVATION_DATE_INVALID,
     PRICE_ACTIVATION_ORDER_INVALID,
-  ].map((definition) => [definition.validationId, definition]),
+  ].map((definition) => [definition.errorCode, definition]),
 );
 
 const UNSUPPORTED_ACTIVATION_DATE = 'Activation dates outside the supported year or microsecond range need review.';

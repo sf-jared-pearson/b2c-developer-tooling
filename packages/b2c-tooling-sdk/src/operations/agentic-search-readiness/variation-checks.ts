@@ -34,14 +34,14 @@ import {
 import {ScopeMetrics} from './scope-metrics.js';
 import {buildSourceScope, relationshipScopeGap} from './source-scope.js';
 
-/** The variation checks' definitions, by validation ID. */
+/** The variation checks' definitions, by canonical error code. */
 export const GUIDANCE_ADDITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
   [
-    'SRC-VAR-DEFINITION',
-    'SRC-VAR-VALUE-MISSING',
-    'SRC-VAR-VALUE-INVALID',
-    'SRC-VAR-COMBINATION-DUPLICATE',
-    'SRC-VAR-GROUP-MISMATCH',
+    'variation_definition_invalid',
+    'variation_value_missing',
+    'variation_value_invalid',
+    'variation_combination_duplicate',
+    'variation_group_mismatch',
   ].map((key) => [key, CHECK_DEFINITIONS.get(key)!]),
 );
 

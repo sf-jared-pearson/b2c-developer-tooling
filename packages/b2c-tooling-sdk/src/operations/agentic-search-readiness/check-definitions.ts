@@ -9,7 +9,6 @@
 import type {CheckDefinition} from './model.js';
 
 export const DESCRIPTION_EQUALS_NAME: CheckDefinition = {
-  validationId: 'SRC-CONTENT-REPEATED-NAME',
   group: 'product_information',
   title: 'Description only repeats the product name',
   description: "A product description repeats the product's name in the same locale.",
@@ -30,7 +29,6 @@ export const DESCRIPTION_EQUALS_NAME: CheckDefinition = {
 };
 
 export const CONTENT_PLACEHOLDER: CheckDefinition = {
-  validationId: 'SRC-CONTENT-PLACEHOLDER',
   group: 'product_information',
   title: 'Description contains placeholder text',
   description: 'A product description contains placeholder text.',
@@ -50,7 +48,6 @@ export const CONTENT_PLACEHOLDER: CheckDefinition = {
 };
 
 export const CONTENT_MEDIA_ONLY: CheckDefinition = {
-  validationId: 'SRC-CONTENT-MEDIA-ONLY',
   group: 'product_information',
   title: 'Description contains media',
   description: 'A product description contains media without readable text.',
@@ -71,7 +68,6 @@ export const CONTENT_MEDIA_ONLY: CheckDefinition = {
 };
 
 export const MISSING_ID: CheckDefinition = {
-  validationId: 'SRC-ID-EMPTY',
   group: 'product_setup',
   title: 'Missing Product ID',
   description: 'A product has an empty product ID.',
@@ -88,7 +84,6 @@ export const MISSING_ID: CheckDefinition = {
 };
 
 export const INVALID_ID_FORMAT: CheckDefinition = {
-  validationId: 'SRC-ID-WHITESPACE',
   group: 'product_setup',
   title: 'Product ID has whitespace',
   description: 'A product has a product ID that contain leading or trailing whitespace.',
@@ -109,7 +104,6 @@ export const INVALID_ID_FORMAT: CheckDefinition = {
 };
 
 export const ID_DUPLICATE: CheckDefinition = {
-  validationId: 'SRC-ID-DUPLICATE',
   group: 'product_setup',
   title: 'Duplicate Product ID',
   description:
@@ -131,7 +125,6 @@ export const ID_DUPLICATE: CheckDefinition = {
 };
 
 export const INVALID_NUMERIC_TYPE: CheckDefinition = {
-  validationId: 'SRC-ATTR-TYPE',
   group: 'product_setup',
   title: 'Custom attribute value conflicts with its declared type',
   description: 'A product attribute contains a value that does not match its configured data type in the data set.',
@@ -151,7 +144,6 @@ export const INVALID_NUMERIC_TYPE: CheckDefinition = {
 };
 
 export const ATTRIBUTE_VALUE_NOT_ALLOWED: CheckDefinition = {
-  validationId: 'SRC-ATTR-ALLOWED',
   group: 'product_setup',
   title: 'Custom attribute enum value is outside the configured choices',
   description:
@@ -172,7 +164,6 @@ export const ATTRIBUTE_VALUE_NOT_ALLOWED: CheckDefinition = {
 };
 
 export const ATTRIBUTE_VALUE_OUT_OF_BOUNDS: CheckDefinition = {
-  validationId: 'SRC-ATTR-BOUNDS',
   group: 'product_setup',
   title: 'Custom attribute value is outside declared numeric or minimum-length bounds',
   description:
@@ -193,7 +184,6 @@ export const ATTRIBUTE_VALUE_OUT_OF_BOUNDS: CheckDefinition = {
 };
 
 export const ATTRIBUTE_VALUE_PATTERN_MISMATCH: CheckDefinition = {
-  validationId: 'SRC-ATTR-PATTERN',
   group: 'product_setup',
   title: 'Custom attribute does not match its validation pattern',
   description:
@@ -214,7 +204,6 @@ export const ATTRIBUTE_VALUE_PATTERN_MISMATCH: CheckDefinition = {
 };
 
 export const ATTRIBUTE_REQUIRED_MISSING: CheckDefinition = {
-  validationId: 'SRC-ATTR-REQUIRED',
   group: 'product_setup',
   title: 'Missing Mandatory Product Attribute Value',
   description: 'A product attribute marked mandatory has no value in the data set.',
@@ -234,7 +223,6 @@ export const ATTRIBUTE_REQUIRED_MISSING: CheckDefinition = {
 };
 
 export const CONFIG_REFINEMENT_INVALID: CheckDefinition = {
-  validationId: 'SRC-CONFIG-REFINEMENT',
   group: 'search_and_selling',
   title: 'Refinement definition has invalid settings',
   description: 'A search refinement has invalid settings in the data set.',
@@ -254,7 +242,6 @@ export const CONFIG_REFINEMENT_INVALID: CheckDefinition = {
 };
 
 export const CONFIG_SORT_INVALID: CheckDefinition = {
-  validationId: 'SRC-CONFIG-SORT',
   group: 'search_and_selling',
   title: 'Sorting rule has invalid settings',
   description: 'A sorting rule has a missing attribute or an invalid sort direction in the data set.',
@@ -274,7 +261,6 @@ export const CONFIG_SORT_INVALID: CheckDefinition = {
 };
 
 export const CONFIG_SORT_REFERENCE: CheckDefinition = {
-  validationId: 'SRC-CONFIG-SORT-REFERENCE',
   group: 'search_and_selling',
   title: 'Sorting reference cannot be resolved',
   description:
@@ -295,7 +281,6 @@ export const CONFIG_SORT_REFERENCE: CheckDefinition = {
 };
 
 export const FLAG_ONLINE_INVALID_BOOL: CheckDefinition = {
-  validationId: 'SRC-FLAG-ONLINE',
   group: 'search_and_selling',
   title: 'Invalid Online/Offline Settings',
   description: 'The Online/Offline settings are invalid or unknown.',
@@ -317,7 +302,6 @@ export const FLAG_ONLINE_INVALID_BOOL: CheckDefinition = {
 };
 
 export const FLAG_SEARCHABLE_INVALID_BOOL: CheckDefinition = {
-  validationId: 'SRC-FLAG-SEARCHABLE',
   group: 'search_and_selling',
   title: 'Invalid source searchable flag',
   description:
@@ -339,7 +323,6 @@ export const FLAG_SEARCHABLE_INVALID_BOOL: CheckDefinition = {
 };
 
 export const LINK_SELF_REFERENCE: CheckDefinition = {
-  validationId: 'SRC-LINK-SELF',
   group: 'product_setup',
   title: 'Product refers to itself',
   description: 'A variant, group, bundle or set relationship refers back to the same product.',
@@ -360,7 +343,6 @@ export const LINK_SELF_REFERENCE: CheckDefinition = {
 };
 
 export const LINK_DUPLICATE_REFERENCE: CheckDefinition = {
-  validationId: 'SRC-LINK-DUPLICATE',
   group: 'exports',
   title: 'Repeated variant or group reference',
   description:
@@ -382,7 +364,6 @@ export const LINK_DUPLICATE_REFERENCE: CheckDefinition = {
 };
 
 export const VARIATION_GRAPH_CYCLE: CheckDefinition = {
-  validationId: 'SRC-LINK-CYCLE',
   group: 'product_setup',
   title: 'Product relationships form a cycle',
   description:
@@ -404,7 +385,6 @@ export const VARIATION_GRAPH_CYCLE: CheckDefinition = {
 };
 
 export const ORPHAN_VARIANT: CheckDefinition = {
-  validationId: 'SRC-LINK-VARIANT-MISSING',
   group: 'product_setup',
   title: 'Variant or group definition is missing',
   description: 'A product has no definition in the supplied data set.',
@@ -424,7 +404,6 @@ export const ORPHAN_VARIANT: CheckDefinition = {
 };
 
 export const LINK_COMPONENT_MISSING: CheckDefinition = {
-  validationId: 'SRC-LINK-COMPONENT-MISSING',
   group: 'product_setup',
   title: 'Bundle or set member definition is missing',
   description: 'A bundle or set references a product not found in the data set.',
@@ -445,7 +424,6 @@ export const LINK_COMPONENT_MISSING: CheckDefinition = {
 };
 
 export const CATEGORY_DUPLICATE: CheckDefinition = {
-  validationId: 'SRC-CATEGORY-DUPLICATE',
   group: 'exports',
   title: 'Category ID is defined more than once',
   description: 'A catalog ID is found multiple times in the data set.',
@@ -465,7 +443,6 @@ export const CATEGORY_DUPLICATE: CheckDefinition = {
 };
 
 export const CATEGORY_UNKNOWN: CheckDefinition = {
-  validationId: 'SRC-CATEGORY-UNKNOWN',
   group: 'search_and_selling',
   title: 'Assignment references a missing category',
   description: 'A product references a category missing from the data set.',
@@ -486,7 +463,6 @@ export const CATEGORY_UNKNOWN: CheckDefinition = {
 };
 
 export const CATEGORY_PRODUCT_UNKNOWN: CheckDefinition = {
-  validationId: 'SRC-CATEGORY-PRODUCT-UNKNOWN',
   group: 'search_and_selling',
   title: 'Category references a missing product',
   description: 'A category assignment references a product absent from the data set.',
@@ -506,7 +482,6 @@ export const CATEGORY_PRODUCT_UNKNOWN: CheckDefinition = {
 };
 
 export const CATEGORY_MISSING_UNKNOWN: CheckDefinition = {
-  validationId: 'SRC-CATEGORY-REQUIRED',
   group: 'search_and_selling',
   title: 'Product has no category assignment',
   description: 'No category assignment was found for a product in the data.',
@@ -526,7 +501,6 @@ export const CATEGORY_MISSING_UNKNOWN: CheckDefinition = {
 };
 
 export const PRODUCT_NAME_MISSING: CheckDefinition = {
-  validationId: 'SRC-CONTENT-NAME',
   group: 'product_information',
   title: 'Missing Product Name',
   description: 'The product name is absent for a locale. Variant inheritance is taken into account..',
@@ -548,7 +522,6 @@ export const PRODUCT_NAME_MISSING: CheckDefinition = {
 };
 
 export const CONTENT_SHORT_DESCRIPTION_COVERAGE: CheckDefinition = {
-  validationId: 'SRC-CONTENT-SHORT',
   group: 'product_information',
   title: 'Missing Description',
   description:
@@ -571,7 +544,6 @@ export const CONTENT_SHORT_DESCRIPTION_COVERAGE: CheckDefinition = {
 };
 
 export const CONTENT_LONG_DESCRIPTION_COVERAGE: CheckDefinition = {
-  validationId: 'SRC-CONTENT-LONG',
   group: 'product_information',
   title: 'Missing Product Details',
   description:
@@ -594,7 +566,6 @@ export const CONTENT_LONG_DESCRIPTION_COVERAGE: CheckDefinition = {
 };
 
 export const MISSING_IMAGE_URL: CheckDefinition = {
-  validationId: 'SRC-IMAGE-REQUIRED',
   group: 'product_information',
   title: 'Product has no images',
   description:
@@ -617,7 +588,6 @@ export const MISSING_IMAGE_URL: CheckDefinition = {
 };
 
 export const IMAGE_BAD_SCHEME: CheckDefinition = {
-  validationId: 'SRC-IMAGE-PATH',
   group: 'product_information',
   title: 'Image reference is empty or malformed',
   description:
@@ -641,7 +611,6 @@ export const IMAGE_BAD_SCHEME: CheckDefinition = {
 };
 
 export const IMAGE_MISSING_EXTENSION: CheckDefinition = {
-  validationId: 'SRC-IMAGE-COMPATIBILITY',
   group: 'product_information',
   title: 'Image path needs a compatibility review',
   description: 'An image path contains a query string but has no supported file extension before it.',
@@ -662,7 +631,6 @@ export const IMAGE_MISSING_EXTENSION: CheckDefinition = {
 };
 
 export const SORT_ATTR_MISSING: CheckDefinition = {
-  validationId: 'SRC-SORT-VALUES',
   group: 'search_and_selling',
   title: 'Sorting field has no source value',
   description:
@@ -684,7 +652,6 @@ export const SORT_ATTR_MISSING: CheckDefinition = {
 };
 
 export const ID_WHITESPACE: CheckDefinition = {
-  validationId: 'SRC-ID-INTERNAL-WHITESPACE',
   group: 'product_setup',
   title: 'Product ID contains internal whitespace',
   description: 'Product IDs containing internal whitespace require review.',
@@ -705,7 +672,6 @@ export const ID_WHITESPACE: CheckDefinition = {
 };
 
 export const ID_EMOJI: CheckDefinition = {
-  validationId: 'SRC-ID-EMOJI',
   group: 'product_setup',
   title: 'Product ID contains emoji or pictographic characters',
   description: 'Product IDs containing emoji or pictographic characters require compatibility resolution.',
@@ -726,7 +692,6 @@ export const ID_EMOJI: CheckDefinition = {
 };
 
 export const ID_CONTROL_CHAR: CheckDefinition = {
-  validationId: 'SRC-ID-CONTROL',
   group: 'product_setup',
   title: 'Product ID contains control characters',
   description: 'Product IDs containing control characters require compatibility resolution.',
@@ -747,7 +712,6 @@ export const ID_CONTROL_CHAR: CheckDefinition = {
 };
 
 export const ID_NON_ASCII: CheckDefinition = {
-  validationId: 'SRC-ID-NON-ASCII',
   group: 'product_setup',
   title: 'Product ID contains other non-ASCII characters',
   description:
@@ -769,7 +733,6 @@ export const ID_NON_ASCII: CheckDefinition = {
 };
 
 export const INVENTORY_DUPLICATE_RECORDS: CheckDefinition = {
-  validationId: 'SRC-INV-001',
   group: 'search_and_selling',
   title: 'Conflicting repeated inventory records',
   description: 'Conflicting stock records make the intended inventory value unclear.',
@@ -788,7 +751,6 @@ export const INVENTORY_DUPLICATE_RECORDS: CheckDefinition = {
 };
 
 export const INVENTORY_MISSING_ID: CheckDefinition = {
-  validationId: 'SRC-INV-002',
   group: 'search_and_selling',
   title: 'Inventory records without product identifiers',
   description: 'A stock record without a product ID cannot be associated with a product.',
@@ -807,7 +769,6 @@ export const INVENTORY_MISSING_ID: CheckDefinition = {
 };
 
 export const INVALID_QUANTITY_TYPE: CheckDefinition = {
-  validationId: 'SRC-INV-003',
   group: 'search_and_selling',
   title: 'Inventory quantities are not valid numbers',
   description: 'A malformed number cannot be interpreted as an inventory quantity.',
@@ -826,7 +787,6 @@ export const INVALID_QUANTITY_TYPE: CheckDefinition = {
 };
 
 export const INVENTORY_AVAILABILITY_INVALID_BOOL: CheckDefinition = {
-  validationId: 'SRC-INV-004',
   group: 'search_and_selling',
   title: 'Invalid Inventory Availability Settings',
   description: 'An invalid stock flag cannot be interpreted consistently.',
@@ -845,7 +805,6 @@ export const INVENTORY_AVAILABILITY_INVALID_BOOL: CheckDefinition = {
 };
 
 export const INVENTORY_EMPTY_BLACKOUT: CheckDefinition = {
-  validationId: 'SRC-INV-005',
   group: 'search_and_selling',
   title: 'Assigned inventory list is empty with Default In Stock turned off',
   description:
@@ -869,7 +828,6 @@ export const INVENTORY_EMPTY_BLACKOUT: CheckDefinition = {
 };
 
 export const NEGATIVE_PRICE: CheckDefinition = {
-  validationId: 'SRC-PRICE-001',
   group: 'search_and_selling',
   title: 'Price entries have missing IDs or nonnumeric values',
   description: 'A missing product ID or malformed amount prevents reliable interpretation of a price record.',
@@ -889,7 +847,6 @@ export const NEGATIVE_PRICE: CheckDefinition = {
 };
 
 export const PRICE_TIER_QTY_INVALID: CheckDefinition = {
-  validationId: 'SRC-PRICE-002',
   group: 'search_and_selling',
   title: 'Price tier quantities are invalid',
   description: 'An invalid tier quantity makes it unclear when that price should apply.',
@@ -908,7 +865,6 @@ export const PRICE_TIER_QTY_INVALID: CheckDefinition = {
 };
 
 export const PRICE_CURRENCY_INVALID: CheckDefinition = {
-  validationId: 'SRC-PRICE-003',
   group: 'search_and_selling',
   title: 'Price book currency is absent or malformed',
   description: 'The supplied price book does not identify its currency in the expected three-letter format.',
@@ -928,7 +884,6 @@ export const PRICE_CURRENCY_INVALID: CheckDefinition = {
 };
 
 export const PRICE_DUPLICATE_ENTRY: CheckDefinition = {
-  validationId: 'SRC-PRICE-004',
   group: 'search_and_selling',
   title: 'Repeated price entries for the same product and tier',
   description: 'Repeated entries for the same product, tier and validity period make the intended price unclear.',
@@ -948,7 +903,6 @@ export const PRICE_DUPLICATE_ENTRY: CheckDefinition = {
 };
 
 export const PRICE_PARENT_CYCLE: CheckDefinition = {
-  validationId: 'SRC-PRICE-005',
   group: 'search_and_selling',
   title: 'Price book parent references contain a cycle',
   description: 'A circular price book hierarchy cannot resolve to a clear parent chain.',
@@ -968,7 +922,6 @@ export const PRICE_PARENT_CYCLE: CheckDefinition = {
 };
 
 export const PRICE_PARENT_MISSING: CheckDefinition = {
-  validationId: 'SRC-PRICE-006',
   group: 'search_and_selling',
   title: 'Referenced parent price book is missing from the supplied exports',
   description:
@@ -989,7 +942,6 @@ export const PRICE_PARENT_MISSING: CheckDefinition = {
 };
 
 export const PRICE_BASE_QTY_ONE_MISSING: CheckDefinition = {
-  validationId: 'SRC-PRICE-008',
   group: 'search_and_selling',
   title: 'Exported product price entries lack a current quantity-one amount',
   description:
@@ -1010,7 +962,6 @@ export const PRICE_BASE_QTY_ONE_MISSING: CheckDefinition = {
 };
 
 export const VARIATION_DEFINITION_INVALID: CheckDefinition = {
-  validationId: 'SRC-VAR-DEFINITION',
   group: 'product_setup',
   title: 'Variation definitions are empty, repeated or inconsistent',
   description: 'A supplied base product has empty or repeated variation dimension identifiers or allowed-value IDs.',
@@ -1031,7 +982,6 @@ export const VARIATION_DEFINITION_INVALID: CheckDefinition = {
 };
 
 export const VARIATION_VALUE_MISSING: CheckDefinition = {
-  validationId: 'SRC-VAR-VALUE-MISSING',
   group: 'product_setup',
   title: 'A referenced variant has no value for a defined dimension',
   description:
@@ -1053,7 +1003,6 @@ export const VARIATION_VALUE_MISSING: CheckDefinition = {
 };
 
 export const VARIATION_VALUE_INVALID: CheckDefinition = {
-  validationId: 'SRC-VAR-VALUE-INVALID',
   group: 'product_setup',
   title: 'A variant or group value is outside the explicit allowed values',
   description: 'A variant or group contains a value that is not in the list of allowed values.',
@@ -1074,7 +1023,6 @@ export const VARIATION_VALUE_INVALID: CheckDefinition = {
 };
 
 export const VARIATION_COMBINATION_DUPLICATE: CheckDefinition = {
-  validationId: 'SRC-VAR-COMBINATION-DUPLICATE',
   group: 'search_and_selling',
   title: 'Several variants share a complete dimension combination',
   description:
@@ -1095,7 +1043,6 @@ export const VARIATION_COMBINATION_DUPLICATE: CheckDefinition = {
 };
 
 export const VARIATION_GROUP_MISMATCH: CheckDefinition = {
-  validationId: 'SRC-VAR-GROUP-MISMATCH',
   group: 'product_setup',
   title: 'An explicitly linked variant contradicts its group restrictions',
   description: "A variant value conflicts with the group's restriction in the data set.",
@@ -1116,7 +1063,6 @@ export const VARIATION_GROUP_MISMATCH: CheckDefinition = {
 };
 
 export const ACTIVATION_DATE_INVALID: CheckDefinition = {
-  validationId: 'SRC-ACTIVATION-DATE',
   group: 'search_and_selling',
   title: 'Product activation dates are malformed',
   description: 'A product has an invalid Online From or Online To date.',
@@ -1137,7 +1083,6 @@ export const ACTIVATION_DATE_INVALID: CheckDefinition = {
 };
 
 export const ACTIVATION_ORDER_INVALID: CheckDefinition = {
-  validationId: 'SRC-ACTIVATION-ORDER',
   group: 'search_and_selling',
   title: 'Product activation date range is inverted',
   description: "A product's Online From date is after its Online To date.",
@@ -1158,7 +1103,6 @@ export const ACTIVATION_ORDER_INVALID: CheckDefinition = {
 };
 
 export const ACTIVATION_TIMING_EXCLUDED: CheckDefinition = {
-  validationId: 'SRC-ACTIVATION-TIMING',
   group: 'search_and_selling',
   title: 'Product schedule excludes the assessment time',
   description:
@@ -1179,7 +1123,6 @@ export const ACTIVATION_TIMING_EXCLUDED: CheckDefinition = {
 };
 
 export const PRICE_ACTIVATION_FLAG_INVALID: CheckDefinition = {
-  validationId: 'SRC-PRICE-ACTIVATION-FLAG',
   group: 'search_and_selling',
   title: 'Exported price book online flag is invalid',
   description:
@@ -1201,7 +1144,6 @@ export const PRICE_ACTIVATION_FLAG_INVALID: CheckDefinition = {
 };
 
 export const PRICE_ACTIVATION_DATE_INVALID: CheckDefinition = {
-  validationId: 'SRC-PRICE-ACTIVATION-DATE',
   group: 'search_and_selling',
   title: 'Exported price book activation dates are malformed',
   description:
@@ -1223,7 +1165,6 @@ export const PRICE_ACTIVATION_DATE_INVALID: CheckDefinition = {
 };
 
 export const PRICE_ACTIVATION_ORDER_INVALID: CheckDefinition = {
-  validationId: 'SRC-PRICE-ACTIVATION-ORDER',
   group: 'search_and_selling',
   title: 'Exported price book activation range is inverted',
   description: "A price book's Online From date is after its Online To date.",
@@ -1305,5 +1246,5 @@ export const CHECK_DEFINITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
     PRICE_ACTIVATION_FLAG_INVALID,
     PRICE_ACTIVATION_DATE_INVALID,
     PRICE_ACTIVATION_ORDER_INVALID,
-  ].map((definition) => [definition.validationId, definition]),
+  ].map((definition) => [definition.errorCode, definition]),
 );

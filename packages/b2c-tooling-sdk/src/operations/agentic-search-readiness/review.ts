@@ -134,5 +134,23 @@ export async function readReport(location: string): Promise<ReadinessReport> {
   if (report?.schema_version !== 1 || !Array.isArray(report.checks)) {
     throw new Error(`${file} is not an export review report (schema version 1).`);
   }
+  if (
+    report.checks.some(
+      (check) =>
+        check === null ||
+        typeof check !== 'object' ||
+        Array.isArray(check) ||
+        typeof check.error_code !== 'string' ||
+        check.error_code.trim() === '',
+    )
+  ) {
+    throw new InputError([
+      {
+        source: file,
+        code: 'invalid_report',
+        detail: 'Every report check must be an object with a non-empty error_code string.',
+      },
+    ]);
+  }
   return report;
 }
