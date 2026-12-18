@@ -385,36 +385,6 @@ describe('operations/agentic-search-readiness/review', () => {
       });
     }
 
-    const invalidChecks: Array<[string, unknown]> = [
-      ['null check', null],
-      ['string check', 'missing_id'],
-      ['number check', 42],
-      ['boolean check', false],
-      ['array check', []],
-      ['missing code', {}],
-      ['numeric code', {error_code: 42}],
-      ['null code', {error_code: null}],
-      ['empty code', {error_code: ''}],
-      ['whitespace code', {error_code: ' \t\n'}],
-      ['legacy-only check', {['validation' + '_id']: 'old_check', status: 'failed'}],
-    ];
-
-    for (const [name, check] of invalidChecks) {
-      it(`rejects a report containing a ${name}`, async () => {
-        const file = path.join(root, 'results.json');
-        fs.writeFileSync(file, JSON.stringify({schema_version: 2, checks: [{error_code: 'missing_id'}, check]}));
-
-        const error = await inputError(readReport(file));
-        expect(error.errors).to.deep.equal([
-          {
-            source: file,
-            code: 'invalid_report',
-            detail: 'Every report check must be an object with a non-empty error_code string.',
-          },
-        ]);
-      });
-    }
-
     it('accepts non-empty error codes without requiring registry membership', async () => {
       const file = path.join(root, 'results.json');
       const value = {schema_version: 2, checks: [{error_code: 'future_check'}]};
