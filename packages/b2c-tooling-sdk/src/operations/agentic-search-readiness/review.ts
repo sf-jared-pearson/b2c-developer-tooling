@@ -137,5 +137,8 @@ export async function readReport(location: string): Promise<ReadinessReport> {
       'Failed to load report since it is earlier than the minimum supported. Run the readiness check again to generate a new report.',
     );
   }
+  if (!Array.isArray(report.checks)) {
+    throw new Error('Malformed readiness report: "checks" must be an array.');
+  }
   return report;
 }

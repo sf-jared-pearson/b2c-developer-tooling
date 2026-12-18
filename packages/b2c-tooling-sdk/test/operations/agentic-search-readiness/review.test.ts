@@ -368,6 +368,21 @@ describe('operations/agentic-search-readiness/review', () => {
   });
 
   describe('readReport', () => {
+    for (const checks of [undefined, null, {}, 'invalid']) {
+      it(`rejects a malformed report with checks ${JSON.stringify(checks)}`, async () => {
+        const file = path.join(root, 'results.json');
+        fs.writeFileSync(file, JSON.stringify({schema_version: 2, checks}));
+
+        let raised: Error | undefined;
+        try {
+          await readReport(file);
+        } catch (error) {
+          raised = error as Error;
+        }
+        expect(raised?.message).to.equal('Malformed readiness report: "checks" must be an array.');
+      });
+    }
+
     for (const version of [undefined, 0, 1]) {
       it(`rejects schema version ${version} with guidance to rerun the readiness check`, async () => {
         const file = path.join(root, 'results.json');
