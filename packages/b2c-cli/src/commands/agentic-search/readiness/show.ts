@@ -177,7 +177,7 @@ export default class AgenticSearchReadinessShow extends BaseCommand<typeof Agent
       const gaps = missingInputs.get(row.error_code) ?? 0;
       const also = gaps > 0 ? ` [also ${plural(gaps, 'missing input')}; the rest was not verified]` : '';
       ux.stdout(
-        `  ${row.priority.padEnd(8)} ${row.error_code.padEnd(28)} ${safe(row.title)} (${safe(affectedExtent(row)[0])})${also}`,
+        `  ${row.priority.padEnd(8)} ${row.error_code.padEnd(37)} ${safe(row.title)} (${safe(affectedExtent(row)[0])})${also}`,
       );
     }
 

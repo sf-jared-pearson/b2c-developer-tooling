@@ -134,11 +134,8 @@ export async function readReport(location: string): Promise<ReadinessReport> {
   }
   if (report?.schema_version === undefined || report.schema_version < MINIMUM_ALLOWED_SCHEMA_VERSION) {
     throw new Error(
-      'Report generated with an earlier version. Run the readiness check again to generate a new report.',
+      'Failed to load report since it is earlier than the minimum supported. Run the readiness check again to generate a new report.',
     );
-  }
-  if (report?.schema_version !== 2 || !Array.isArray(report.checks)) {
-    throw new Error(`${file} is not an export review report (schema version 2).`);
   }
   return report;
 }

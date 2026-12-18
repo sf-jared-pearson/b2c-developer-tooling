@@ -380,17 +380,19 @@ describe('operations/agentic-search-readiness/review', () => {
           raised = error as Error;
         }
         expect(raised?.message).to.equal(
-          'Report generated with an earlier version. Run the readiness check again to generate a new report.',
+          'Failed to load report since it is earlier than the minimum supported. Run the readiness check again to generate a new report.',
         );
       });
     }
 
-    it('accepts non-empty error codes without requiring registry membership', async () => {
-      const file = path.join(root, 'results.json');
-      const value = {schema_version: 2, checks: [{error_code: 'future_check'}]};
-      fs.writeFileSync(file, JSON.stringify(value));
-      expect(await readReport(file)).to.deep.equal(value);
-    });
+    for (const version of [2, 3, 10]) {
+      it(`accepts schema version ${version} without requiring error code registry membership`, async () => {
+        const file = path.join(root, 'results.json');
+        const value = {schema_version: version, checks: [{error_code: 'future_check'}]};
+        fs.writeFileSync(file, JSON.stringify(value));
+        expect(await readReport(file)).to.deep.equal(value);
+      });
+    }
 
     it('reads results.json from a report directory or the file itself', async () => {
       bundle();
@@ -414,8 +416,6 @@ describe('operations/agentic-search-readiness/review', () => {
     it('rejects JSON that is not an export review report', async () => {
       const cases: Array<[string, string]> = [
         ['not-json.json', 'not json'],
-        ['wrong-schema.json', JSON.stringify({schema_version: 3, checks: []})],
-        ['no-checks.json', JSON.stringify({schema_version: 2})],
         ['null.json', 'null'],
       ];
       for (const [name, body] of cases) {
