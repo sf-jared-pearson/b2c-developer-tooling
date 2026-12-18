@@ -162,3 +162,5 @@ The summary shows whether the review is complete, the count of checks by status,
 With `--check`, it shows the check's description, impact, affected share and examples, the correction steps, and every missing input. With `--json`, it returns the report, or the one check.
 
 The command exits with status 2 when the report cannot be read or has no such check.
+
+Reports use schema version 2. If a report was generated with an earlier version, run `b2c agentic-search readiness check` again with the original exports to generate a new report.

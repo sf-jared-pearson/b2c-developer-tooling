@@ -78,6 +78,8 @@ From the checker's own coverage notes:
 
 ## Files in the report folder
 
+Reports use schema version 2. If `show` rejects a report generated with an earlier version, rerun `b2c agentic-search readiness check` with the original exports to generate a new report.
+
 | File | Use |
 |---|---|
 | `results.html` | The report for people: findings by area, evidence, next steps, and checks not completed. Open it in a browser. |

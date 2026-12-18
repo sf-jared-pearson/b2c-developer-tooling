@@ -93,7 +93,7 @@ export interface ReviewScope {
 
 /** The review result, in the key order of the written `results.json`. */
 export interface ReadinessResult {
-  schema_version: 1;
+  schema_version: 2;
   tool_version: string;
   generated_at: string;
   site_id: null | string;
@@ -331,7 +331,7 @@ export async function analyze(parsed: DatasetParsingResult, options: AnalyzeOpti
   if (missingStorefront) scopeGaps.push("Supply the selected site's assigned storefront catalog.");
   const scope = reviewScope(data, serializedChecks, scopeGaps);
   return {
-    schema_version: 1,
+    schema_version: 2,
     tool_version: RULES_VERSION,
     generated_at: isoformat(startedAt),
     site_id: data.selectedSiteId || (data.sites.length === 1 ? data.sites[0].siteId : null),

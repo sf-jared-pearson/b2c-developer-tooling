@@ -101,7 +101,7 @@ describe('operations/agentic-search-readiness/foundation-engine', () => {
     it('the source hash and tool and schema versions are preserved', async () => {
       const content = '<catalog catalog-id="master"><product product-id="p"/></catalog>';
       const result = await assess(content);
-      expect(result.schema_version).to.equal(1);
+      expect(result.schema_version).to.equal(2);
       expect(result.tool_version).to.equal(RULES_VERSION);
       expect(result.sources).to.have.length(1);
       expect(result.sources[0].sha256).to.equal(createHash('sha256').update(content).digest('hex'));

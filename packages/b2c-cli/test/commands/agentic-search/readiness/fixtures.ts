@@ -113,7 +113,7 @@ export function sampleReport(overrides: Partial<ReadinessReport> = {}): Readines
   const counts: Record<string, number> = {};
   for (const check of checks) counts[check.status] = (counts[check.status] ?? 0) + 1;
   return {
-    schema_version: 1,
+    schema_version: 2,
     tool_version: '1.2.0',
     generated_at: '2026-01-15T12:00:00+00:00',
     site_id: 'RefArch',

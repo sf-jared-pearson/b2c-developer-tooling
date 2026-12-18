@@ -131,8 +131,13 @@ export async function readReport(location: string): Promise<ReadinessReport> {
   } catch (error) {
     throw new Error(`No readable results.json at ${file}: ${(error as Error).message}`);
   }
-  if (report?.schema_version !== 1 || !Array.isArray(report.checks)) {
-    throw new Error(`${file} is not an export review report (schema version 1).`);
+  if (report?.schema_version === undefined || report.schema_version < 2) {
+    throw new Error(
+      'Report generated with an earlier version. Run the readiness check again to generate a new report.',
+    );
+  }
+  if (report?.schema_version !== 2 || !Array.isArray(report.checks)) {
+    throw new Error(`${file} is not an export review report (schema version 2).`);
   }
   if (
     report.checks.some(

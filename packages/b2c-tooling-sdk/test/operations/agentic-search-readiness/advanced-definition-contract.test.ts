@@ -95,7 +95,7 @@ describe('operations/agentic-search-readiness/advanced-definition-contract', () 
       expect(ids).to.have.length(new Set(ids).size);
       for (const id of ADVANCED_IDS) expect(ids).to.include(id);
       expect(new Set(ids)).to.deep.equal(new Set(CHECK_DEFINITIONS.keys()));
-      expect(result.schema_version).to.equal(1);
+      expect(result.schema_version).to.equal(2);
       const invalid = checks.find((check) => check.error_code === 'invalid_numeric_type')!;
       expect(invalid.status).to.equal('failed');
       expect(invalid.findings[0].count).to.equal(1);

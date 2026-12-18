@@ -368,6 +368,23 @@ describe('operations/agentic-search-readiness/review', () => {
   });
 
   describe('readReport', () => {
+    for (const version of [undefined, 0, 1]) {
+      it(`rejects schema version ${version} with guidance to rerun the readiness check`, async () => {
+        const file = path.join(root, 'results.json');
+        fs.writeFileSync(file, JSON.stringify({schema_version: version, checks: [{validation_id: 'old_check'}]}));
+
+        let raised: Error | undefined;
+        try {
+          await readReport(file);
+        } catch (error) {
+          raised = error as Error;
+        }
+        expect(raised?.message).to.equal(
+          'Report generated with an earlier version. Run the readiness check again to generate a new report.',
+        );
+      });
+    }
+
     const invalidChecks: Array<[string, unknown]> = [
       ['null check', null],
       ['string check', 'missing_id'],
@@ -385,7 +402,7 @@ describe('operations/agentic-search-readiness/review', () => {
     for (const [name, check] of invalidChecks) {
       it(`rejects a report containing a ${name}`, async () => {
         const file = path.join(root, 'results.json');
-        fs.writeFileSync(file, JSON.stringify({schema_version: 1, checks: [{error_code: 'missing_id'}, check]}));
+        fs.writeFileSync(file, JSON.stringify({schema_version: 2, checks: [{error_code: 'missing_id'}, check]}));
 
         const error = await inputError(readReport(file));
         expect(error.errors).to.deep.equal([
@@ -400,7 +417,7 @@ describe('operations/agentic-search-readiness/review', () => {
 
     it('accepts non-empty error codes without requiring registry membership', async () => {
       const file = path.join(root, 'results.json');
-      const value = {schema_version: 1, checks: [{error_code: 'future_check'}]};
+      const value = {schema_version: 2, checks: [{error_code: 'future_check'}]};
       fs.writeFileSync(file, JSON.stringify(value));
       expect(await readReport(file)).to.deep.equal(value);
     });
@@ -409,6 +426,7 @@ describe('operations/agentic-search-readiness/review', () => {
       bundle();
       const output = report();
       const {report: written} = await reviewExports([exports], {output});
+      expect(written.schema_version).to.equal(2);
       expect(await readReport(output)).to.deep.equal(written);
       expect(await readReport(path.join(output, 'results.json'))).to.deep.equal(written);
     });
@@ -426,8 +444,8 @@ describe('operations/agentic-search-readiness/review', () => {
     it('rejects JSON that is not an export review report', async () => {
       const cases: Array<[string, string]> = [
         ['not-json.json', 'not json'],
-        ['wrong-schema.json', JSON.stringify({schema_version: 2, checks: []})],
-        ['no-checks.json', JSON.stringify({schema_version: 1})],
+        ['wrong-schema.json', JSON.stringify({schema_version: 3, checks: []})],
+        ['no-checks.json', JSON.stringify({schema_version: 2})],
         ['null.json', 'null'],
       ];
       for (const [name, body] of cases) {
