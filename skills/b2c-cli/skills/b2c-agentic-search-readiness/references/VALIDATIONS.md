@@ -8,8 +8,6 @@ A check runs only when its required files and scope are available. Missing infor
 
 Accepted sources are the Business Manager site-export ZIP and separate catalog, inventory-list and price book XML exports (`.xml` or `.xml.gz`).
 
-Custom `datetime` attributes accept native Business Manager compact timezone offsets such as `2022-10-10T05:00:00.000+0000`, alongside `Z` and colon-separated offsets. Do not ask users to rewrite these valid exports. Calendar dates and timezone ranges are still validated; date-only attributes and activation dates retain their existing rules.
-
 All checks are local and deterministic. There is no model call, network request or live storefront access. Internal whitespace and other non-ASCII product IDs are compatibility warnings; missing IDs, surrounding whitespace, control characters and emoji in IDs follow the blocking matching policy. Unicode or emoji in product text are not identifier defects. Price book presence does not prove effective shopper-specific pricing. A valid image reference does not prove the image is reachable.
 
 The selected review completes when its supplied-data checks complete. Unassessed checks remain coverage limitations, not passes or an endless required task list. The HTML report is one results.html with expandable evidence; WARNING and BLOCKING severity is separate from the report's review order.
