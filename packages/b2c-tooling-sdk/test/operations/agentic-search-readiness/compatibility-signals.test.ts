@@ -225,7 +225,7 @@ describe('search-readiness image compatibility signals', () => {
   it('does not report a path without a query or a malformed path as a compatibility finding', () => {
     const checks = results(product('p', {images: [img({path: 'large/p'}), img({path: 'javascript:p?size=large'})]}));
     expect(checks['image_missing_extension'].status).to.equal('passed');
-    expect(checks['image_bad_scheme'].status).to.equal('failed');
+    expect(checks['image_path_invalid'].status).to.equal('failed');
   });
 
   it('separates unique affected products from image occurrences', () => {

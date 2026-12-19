@@ -124,13 +124,13 @@ export const ID_DUPLICATE: CheckDefinition = {
   blocking: false,
 };
 
-export const INVALID_NUMERIC_TYPE: CheckDefinition = {
+export const ATTRIBUTE_TYPE_MISMATCH: CheckDefinition = {
   group: 'product_setup',
   title: 'Custom attribute value conflicts with its declared type',
   description: 'A product attribute contains a value that does not match its configured data type in the data set.',
   recommendation:
     'Confirm the current attribute definition and original export, then correct an unintended value or constraint. Do not change business requirements solely to clear a finding.',
-  errorCode: 'invalid_numeric_type',
+  errorCode: 'attribute_type_mismatch',
   steps: [
     'In Business Manager, compare the product value with the Product custom-attribute definition, including type and multiple selection.',
     'Confirm matching exports and correct an unintended value or definition. Required missing values are not assessed by this source review.',
@@ -384,13 +384,13 @@ export const VARIATION_GRAPH_CYCLE: CheckDefinition = {
   blocking: false,
 };
 
-export const ORPHAN_VARIANT: CheckDefinition = {
+export const VARIANT_DEFINITION_MISSING: CheckDefinition = {
   group: 'product_setup',
   title: 'Variant or group definition is missing',
   description: 'A product has no definition in the supplied data set.',
   recommendation:
     'Confirm the export includes all relevant base/storefront catalogs; then correct a genuinely dangling source reference.',
-  errorCode: 'orphan_variant',
+  errorCode: 'variant_definition_missing',
   steps: [
     'Confirm that all relevant base and storefront catalogs were exported in full.',
     'If the product is still absent from that complete set, correct the genuinely dangling variation or group reference in Business Manager.',
@@ -587,14 +587,14 @@ export const MISSING_IMAGE_URL: CheckDefinition = {
   blocking: false,
 };
 
-export const IMAGE_BAD_SCHEME: CheckDefinition = {
+export const IMAGE_PATH_INVALID: CheckDefinition = {
   group: 'product_information',
   title: 'Image reference is empty or malformed',
   description:
     'An explicit image reference is empty, contains control characters or has an unsupported/malformed URL. Relative native image paths are accepted.',
   recommendation:
     'Correct the source image reference. A valid-looking path does not establish that an asset exists or is publicly reachable.',
-  errorCode: 'image_bad_scheme',
+  errorCode: 'image_path_invalid',
   steps: [
     'Find the product in Business Manager',
     'Review all images assigned to the product.',
@@ -827,13 +827,13 @@ export const INVENTORY_EMPTY_BLACKOUT: CheckDefinition = {
   blocking: false,
 };
 
-export const NEGATIVE_PRICE: CheckDefinition = {
+export const PRICE_RECORD_INVALID: CheckDefinition = {
   group: 'search_and_selling',
   title: 'Price entries have missing IDs or nonnumeric values',
   description: 'A missing product ID or malformed amount prevents reliable interpretation of a price record.',
   recommendation:
     'Correct malformed source IDs or numeric values and re-export. Amount and percentage entries are supported; a zero price is not treated as missing.',
-  errorCode: 'negative_price',
+  errorCode: 'price_record_invalid',
   steps: [
     'Review the indicated product entry in its Business Manager price book.',
     'Correct the ID or numeric value and export again. A valid zero price is not treated as missing.',
@@ -1193,7 +1193,7 @@ export const CHECK_DEFINITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
     MISSING_ID,
     INVALID_ID_FORMAT,
     ID_DUPLICATE,
-    INVALID_NUMERIC_TYPE,
+    ATTRIBUTE_TYPE_MISMATCH,
     ATTRIBUTE_VALUE_NOT_ALLOWED,
     ATTRIBUTE_VALUE_OUT_OF_BOUNDS,
     ATTRIBUTE_VALUE_PATTERN_MISMATCH,
@@ -1206,7 +1206,7 @@ export const CHECK_DEFINITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
     LINK_SELF_REFERENCE,
     LINK_DUPLICATE_REFERENCE,
     VARIATION_GRAPH_CYCLE,
-    ORPHAN_VARIANT,
+    VARIANT_DEFINITION_MISSING,
     LINK_COMPONENT_MISSING,
     CATEGORY_DUPLICATE,
     CATEGORY_UNKNOWN,
@@ -1216,7 +1216,7 @@ export const CHECK_DEFINITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
     CONTENT_SHORT_DESCRIPTION_COVERAGE,
     CONTENT_LONG_DESCRIPTION_COVERAGE,
     MISSING_IMAGE_URL,
-    IMAGE_BAD_SCHEME,
+    IMAGE_PATH_INVALID,
     IMAGE_MISSING_EXTENSION,
     SORT_ATTR_MISSING,
     ID_WHITESPACE,
@@ -1228,7 +1228,7 @@ export const CHECK_DEFINITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
     INVALID_QUANTITY_TYPE,
     INVENTORY_AVAILABILITY_INVALID_BOOL,
     INVENTORY_EMPTY_BLACKOUT,
-    NEGATIVE_PRICE,
+    PRICE_RECORD_INVALID,
     PRICE_TIER_QTY_INVALID,
     PRICE_CURRENCY_INVALID,
     PRICE_DUPLICATE_ENTRY,

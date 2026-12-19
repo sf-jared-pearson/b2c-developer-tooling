@@ -488,7 +488,7 @@ describe('operations/agentic-search-readiness/reporting', () => {
       const keys = [
         'missing_id',
         'id_duplicate',
-        'image_bad_scheme',
+        'image_path_invalid',
         'inventory_empty_blackout',
         'activation_timing_excluded',
       ];
@@ -794,7 +794,7 @@ describe('operations/agentic-search-readiness/reporting', () => {
     });
 
     it('keeps report links local and lets the detail open evidence', () => {
-      const output = reporting.renderHtml(resultWith(check(), check('negative_price')));
+      const output = reporting.renderHtml(resultWith(check(), check('price_record_invalid')));
       const parser = htmlStructure(output);
       expect(parser.externalAssets).to.deep.equal([]);
       expect(parser.links.every((link) => !/^https?:/.test(link))).to.equal(true);

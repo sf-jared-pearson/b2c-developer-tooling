@@ -17,7 +17,7 @@ import {
   ATTRIBUTE_VALUE_OUT_OF_BOUNDS,
   ATTRIBUTE_VALUE_PATTERN_MISMATCH,
   ATTRIBUTE_REQUIRED_MISSING,
-  INVALID_NUMERIC_TYPE,
+  ATTRIBUTE_TYPE_MISMATCH,
 } from './check-definitions.js';
 import {getOrCreate, repr, sorted, sortedStrings, strip, unique} from './compat.js';
 import {compareDecimal, parseDecimal, type Decimal} from './decimal.js';
@@ -914,7 +914,7 @@ export async function runAttributeChecks(
     attributeId: field,
   });
 
-  // ---- INVALID_NUMERIC_TYPE
+  // ---- ATTRIBUTE_TYPE_MISMATCH
   const typeGaps = [...gaps];
   const invalidTypes: string[] = [];
   const typeMetrics = new ScopeMetrics({excluded, basis: basisFor('type')});
@@ -980,7 +980,7 @@ export async function runAttributeChecks(
       }
     }
   }
-  const typeCheck = createResult(INVALID_NUMERIC_TYPE, invalidTypes, typeGaps, available, unknownAttributeIds, {
+  const typeCheck = createResult(ATTRIBUTE_TYPE_MISMATCH, invalidTypes, typeGaps, available, unknownAttributeIds, {
     metrics: typeMetrics,
     scopeNotes,
   });

@@ -486,7 +486,7 @@ describe('operations/agentic-search-readiness/attribute-requirements', () => {
         expect(required.status).to.equal(definitions ? 'review' : 'not_assessed');
         if (definitions) expect(entityIds(required)).to.deep.equal(new Set(['one', 'two', 'global']));
         for (const errorCode of [
-          'invalid_numeric_type',
+          'attribute_type_mismatch',
           'attribute_value_not_allowed',
           'attribute_value_out_of_bounds',
           'attribute_value_pattern_mismatch',
@@ -501,7 +501,7 @@ describe('operations/agentic-search-readiness/attribute-requirements', () => {
       expect(checks['attribute_required_missing'].missingInputs).to.deep.equal([`${MISSING_SITE_METADATA}unknown.`]);
       expect(checks['attribute_required_missing'].status).to.equal('review');
       for (const errorCode of [
-        'invalid_numeric_type',
+        'attribute_type_mismatch',
         'attribute_value_not_allowed',
         'attribute_value_out_of_bounds',
         'attribute_value_pattern_mismatch',
@@ -789,7 +789,7 @@ describe('operations/agentic-search-readiness/attribute-requirements', () => {
           });
           const checks = byId(await runAttributeChecks(data));
           const label = `${kind} ${present}`;
-          expect(checks['invalid_numeric_type'].status, label).to.equal('not_assessed');
+          expect(checks['attribute_type_mismatch'].status, label).to.equal('not_assessed');
           const required = checks['attribute_required_missing'];
           expect(required.status, label).to.equal(present ? 'passed' : 'review');
           expect(required.missingInputs, label).to.have.length(0);

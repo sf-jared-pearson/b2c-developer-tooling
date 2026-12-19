@@ -85,7 +85,7 @@ describe('search-readiness inventory and pricing', () => {
       pricebooks: [book('prices', 'prices.xml', 'USD', '', [{product_id: '', quantity: '1', amount: 'invalid'}])],
     });
     const results = [...runInventoryChecks(data), ...runPricebookChecks(data, {startedAt: NOW})];
-    for (const key of ['inventory_missing_id', 'negative_price']) {
+    for (const key of ['inventory_missing_id', 'price_record_invalid']) {
       const result = byId(results)[key];
       expect(result.status, key).to.equal('failed');
       expect(result.description, key).to.equal(result.definition.description);
@@ -284,7 +284,7 @@ describe('search-readiness inventory and pricing', () => {
     });
     const checks = priceChecks(data);
     for (const key of [
-      'negative_price',
+      'price_record_invalid',
       'price_tier_qty_invalid',
       'price_currency_invalid',
       'price_duplicate_entry',
@@ -317,7 +317,7 @@ describe('search-readiness inventory and pricing', () => {
       selectedSiteId: 'US',
     });
     const checks = priceChecks(data);
-    expect(checks['negative_price'].status).to.equal('passed');
+    expect(checks['price_record_invalid'].status).to.equal('passed');
     expect(checks['price_parent_missing'].status).to.equal('passed');
     expect(checks['price_base_qty_one_missing'].status).to.equal('passed');
     expect(checks['price_base_qty_one_missing'].findings).to.deep.equal([]);
@@ -359,7 +359,7 @@ describe('search-readiness inventory and pricing', () => {
       pricebooks: [book('usd', 'p.xml', 'USD', '', [{product_id: 'p', quantity: '0', amount: 'NaN'}])],
     });
     const checks = priceChecks(data);
-    expect(checks['negative_price'].status).to.equal('failed');
+    expect(checks['price_record_invalid'].status).to.equal('failed');
     expect(checks['price_tier_qty_invalid'].status).to.equal('failed');
   });
 
@@ -374,7 +374,7 @@ describe('search-readiness inventory and pricing', () => {
       selectedSiteId: 'US',
     });
     const checks = priceChecks(data);
-    expect(checks['negative_price'].status).to.equal('passed');
+    expect(checks['price_record_invalid'].status).to.equal('passed');
     expect(checks['price_tier_qty_invalid'].status).to.equal('not_assessed');
     expect(checks['price_base_qty_one_missing'].status).to.equal('not_assessed');
     const missing = checks['price_base_qty_one_missing'].missingInputs.join(' ');
@@ -386,7 +386,7 @@ describe('search-readiness inventory and pricing', () => {
     const data = createDataset({
       pricebooks: [book('p', 'p.xml', 'USD', '', [{product_id: 'p', price_kind: 'unknown', quantity: '1'}])],
     });
-    expect(priceChecks(data)['negative_price'].status).to.equal('not_assessed');
+    expect(priceChecks(data)['price_record_invalid'].status).to.equal('not_assessed');
   });
 
   it('leaves absent populations unassessed rather than inapplicable', () => {

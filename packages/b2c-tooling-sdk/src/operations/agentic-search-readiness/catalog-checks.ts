@@ -33,13 +33,13 @@ import {
   ID_NON_ASCII,
   INVALID_ID_FORMAT,
   IMAGE_MISSING_EXTENSION,
-  IMAGE_BAD_SCHEME,
+  IMAGE_PATH_INVALID,
   MISSING_IMAGE_URL,
   LINK_COMPONENT_MISSING,
   VARIATION_GRAPH_CYCLE,
   LINK_DUPLICATE_REFERENCE,
   LINK_SELF_REFERENCE,
-  ORPHAN_VARIANT,
+  VARIANT_DEFINITION_MISSING,
   SORT_ATTR_MISSING,
 } from './check-definitions.js';
 import {getOrCreate, isSpace, repr, sorted, sortedStrings, strip, tupleKey, unique} from './compat.js';
@@ -1047,10 +1047,10 @@ export function runCatalogChecks(dataset: Dataset): CheckResult[] {
     }),
   );
 
-  // ORPHAN_VARIANT and LINK_COMPONENT_MISSING
+  // VARIANT_DEFINITION_MISSING and LINK_COMPONENT_MISSING
   const allProductIds = new Set(products.map((p) => p.productId));
   for (const [definition, kinds] of [
-    [ORPHAN_VARIANT, VARIANT_KINDS],
+    [VARIANT_DEFINITION_MISSING, VARIANT_KINDS],
     [LINK_COMPONENT_MISSING, COMPONENT_KINDS],
   ] as Array<[CheckDefinition, Set<string>]>) {
     const referenced = products.filter((p) => refs(p).some(([kind]) => kinds.has(kind)));
@@ -1229,7 +1229,7 @@ export function runCatalogChecks(dataset: Dataset): CheckResult[] {
     }),
   );
 
-  // IMAGE_BAD_SCHEME
+  // IMAGE_PATH_INVALID
   const malformedPaths: string[] = [];
   const malformedImageProducts: Product[] = [];
   for (const p of products) {
@@ -1242,7 +1242,7 @@ export function runCatalogChecks(dataset: Dataset): CheckResult[] {
     }
   }
   checks.push(
-    create(IMAGE_BAD_SCHEME, malformedPaths, {
+    create(IMAGE_PATH_INVALID, malformedPaths, {
       metrics: definitionMetrics(
         products.filter((p) => p.images.length > 0),
         malformedImageProducts,

@@ -115,6 +115,14 @@ The report directory holds:
 
 Each check is identified by its canonical `error_code` in JSON and CSV reports and by the same error code with `--check`. Short and long description checks have distinct codes: `content_short_description_coverage` and `content_long_description_coverage`.
 
+The `price_record_invalid` check flags price entries with missing product IDs or malformed numeric amounts or percentages. It does not flag a price solely because it is negative.
+
+The `attribute_type_mismatch` check compares custom attribute values with their declared types, including numeric, boolean, date, and email types, and checks single-value and multiple-selection constraints.
+
+The `variant_definition_missing` check flags a product's references to variants or variation groups whose definitions are absent from the supplied catalogs. It does not check whether a variant's parent is missing. Confirm that all relevant catalogs were exported before changing product relationships.
+
+The `image_path_invalid` check flags empty image references, control characters, and unsupported or malformed URLs. Native relative image paths are accepted. This check does not establish whether an image exists or is reachable.
+
 Each check is **failed** or **to review** (flagged, with BLOCKING or WARNING severity), **passed**, **not applicable** (nothing in the data it applies to), or **not assessed** (an export, a setting, or a business decision it needs is missing, or named items stopped it). A check that was not assessed is neither a pass nor a fail.
 
 A review that completes with no flagged checks is not a launch approval. The exports cannot show customer intent, such as launch languages or which products must be in stock, and a passed check says nothing about data that was not supplied.

@@ -101,7 +101,7 @@ describe('operations/agentic-search-readiness/validation-scaling', () => {
         productAttributeDefinitions: fields.map((field) => attributeDefinition({attribute_id: field, type: 'int'})),
       });
       const checks = new Map((await runAttributeChecks(data)).map((check) => [check.errorCode, check]));
-      const typeCheck = checks.get('invalid_numeric_type')!;
+      const typeCheck = checks.get('attribute_type_mismatch')!;
       expect(typeCheck.status).to.equal('failed');
       expect(typeCheck.findings[0].count).to.equal(1);
       expect(typeCheck.findings[0].examples[0]).to.include('field0');

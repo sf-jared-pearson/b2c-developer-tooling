@@ -54,8 +54,8 @@ describe('operations/agentic-search-readiness/review-scope', () => {
       );
       const result = await review([file]);
       expect(result.assessment_complete, JSON.stringify(result.review_scope)).to.equal(true);
-      expect(result.review_scope.required_check_ids).to.not.include('orphan_variant');
-      const check = checkById(result, 'orphan_variant');
+      expect(result.review_scope.required_check_ids).to.not.include('variant_definition_missing');
+      const check = checkById(result, 'variant_definition_missing');
       expect(check.status).to.equal('failed');
       expect(check.findings[0].examples).to.deep.equal(['store/sku: variant omitted']);
       expect(check.missing_inputs).to.deep.equal([]);

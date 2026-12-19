@@ -78,7 +78,7 @@ describe('search-readiness native catalog checks', () => {
         'link_self_reference',
         'link_duplicate_reference',
         'variation_graph_cycle',
-        'orphan_variant',
+        'variant_definition_missing',
         'link_component_missing',
         'category_duplicate',
         'category_unknown',
@@ -88,7 +88,7 @@ describe('search-readiness native catalog checks', () => {
         'content_short_description_coverage',
         'content_long_description_coverage',
         'missing_image_url',
-        'image_bad_scheme',
+        'image_path_invalid',
       ].sort(),
     );
   });
@@ -317,7 +317,7 @@ describe('search-readiness native catalog checks', () => {
       'link_self_reference',
       'link_duplicate_reference',
       'category_duplicate',
-      'image_bad_scheme',
+      'image_path_invalid',
     ]) {
       expect(result[key].status, key).to.equal('failed');
       expect(result[key].findings.length, key).to.be.greaterThan(0);
@@ -421,15 +421,15 @@ describe('search-readiness native catalog checks', () => {
     );
     expect(result['link_self_reference'].status).to.equal('failed');
     expect(result['variation_graph_cycle'].status).to.equal('failed');
-    expect(result['orphan_variant'].status).to.equal('failed');
-    expect(result['orphan_variant'].findings[0].examples).to.deep.equal(['catalog/b: variant missing']);
+    expect(result['variant_definition_missing'].status).to.equal('failed');
+    expect(result['variant_definition_missing'].findings[0].examples).to.deep.equal(['catalog/b: variant missing']);
   });
 
   it('reports a missing variant without component completeness', () => {
     const result = checksById(dataset([product('a', {variants: ['omitted'], setProducts: ['other']})]));
-    expect(result['orphan_variant'].status).to.equal('failed');
-    expect(result['orphan_variant'].findings[0].examples).to.deep.equal(['catalog/a: variant omitted']);
-    expect(result['orphan_variant'].missingInputs).to.deep.equal([]);
+    expect(result['variant_definition_missing'].status).to.equal('failed');
+    expect(result['variant_definition_missing'].findings[0].examples).to.deep.equal(['catalog/a: variant omitted']);
+    expect(result['variant_definition_missing'].missingInputs).to.deep.equal([]);
     expect(result['link_component_missing'].status).to.equal('failed');
     expect(result['link_component_missing'].findings[0].examples).to.deep.equal(['catalog/a: set member other']);
     expect(result['link_component_missing'].missingInputs).to.deep.equal([]);
@@ -480,12 +480,14 @@ describe('search-readiness native catalog checks', () => {
     const result = checksById(data);
     expect(result['link_duplicate_reference'].status).to.equal('passed');
     expect(result['variation_graph_cycle'].status).to.equal('passed');
-    expect(result['orphan_variant'].status).to.equal('passed');
-    expect(result['orphan_variant'].missingInputs).to.deep.equal([]);
+    expect(result['variant_definition_missing'].status).to.equal('passed');
+    expect(result['variant_definition_missing'].missingInputs).to.deep.equal([]);
   });
 
   it('reports a missing variation group definition', () => {
-    const check = checksById(dataset([product('base', {variationGroups: ['missing-group']})]))['orphan_variant'];
+    const check = checksById(dataset([product('base', {variationGroups: ['missing-group']})]))[
+      'variant_definition_missing'
+    ];
     expect(check.status).to.equal('failed');
     expect(check.findings[0].examples).to.deep.equal(['catalog/base: variation group missing-group']);
     expect(check.missingInputs).to.deep.equal([]);
@@ -779,7 +781,7 @@ describe('search-readiness native catalog checks', () => {
     const result = checksById(data);
     expect(result['product_name_missing'].status).to.equal('passed');
     expect(result['missing_image_url'].status).to.equal('passed');
-    expect(result['image_bad_scheme'].status).to.equal('passed');
+    expect(result['image_path_invalid'].status).to.equal('passed');
   });
 
   it('preserves offline site inapplicability without a content policy', () => {
@@ -927,7 +929,7 @@ describe('search-readiness native catalog checks', () => {
       throw new Error('network use is forbidden');
     }) as typeof net.Socket.prototype.connect;
     try {
-      expect(checksById(data)['image_bad_scheme'].findings[0].count).to.equal(2);
+      expect(checksById(data)['image_path_invalid'].findings[0].count).to.equal(2);
     } finally {
       net.Socket.prototype.connect = original;
     }

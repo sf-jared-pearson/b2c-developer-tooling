@@ -117,14 +117,14 @@ describe('agentic-search readiness show', () => {
     expect(text).to.include(
       "needs: Review product 'shirt-1' and provide the variation attribute definitions. (and 1 more)",
     );
-    expect(text.indexOf('variation_definition_invalid')).to.be.lessThan(text.indexOf('invalid_numeric_type'));
+    expect(text.indexOf('variation_definition_invalid')).to.be.lessThan(text.indexOf('attribute_type_mismatch'));
   });
 
   it('lists why a check was not assessed', async () => {
     const report = sampleReport();
     report.checks[3].missing_inputs = Array.from({length: 12}, (_, index) => `Review product 'p-${index}'.`);
     fs.writeFileSync(path.join(tmp, 'results.json'), JSON.stringify(report));
-    const command = await createCommand(tmp, {check: 'invalid_numeric_type'});
+    const command = await createCommand(tmp, {check: 'attribute_type_mismatch'});
 
     await command.run();
 

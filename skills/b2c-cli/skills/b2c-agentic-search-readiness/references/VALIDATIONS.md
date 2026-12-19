@@ -28,14 +28,14 @@ Each check uses one canonical error code, serialized as `error_code` in reports.
 | missing_id | Missing Product ID | Missing product IDs can prevent products in a catalog from showing the correct prices, stock and product families. |
 | invalid_id_format | Product ID has whitespace | Extra spaces around product IDs can prevent products in a catalog from showing the correct prices, stock and product families. |
 | id_duplicate | Duplicate Product ID | Multiple products with same product ID within a catalog can make it unclear which product information should be used and prevent consistent matching with prices, stock and product relationships. |
-| invalid_numeric_type | Custom attribute value conflicts with its declared type | An unintended attribute type can make product information inconsistent. |
+| attribute_type_mismatch | Custom attribute value conflicts with its declared type | An unintended attribute type can make product information inconsistent. |
 | attribute_value_not_allowed | Custom attribute enum value is outside the configured choices | An unintended attribute value can make product information inconsistent. |
 | attribute_value_out_of_bounds | Custom attribute value is outside declared numeric or minimum-length bounds | An unintended attribute constraint mismatch can make product information inconsistent. |
 | attribute_value_pattern_mismatch | Custom attribute does not match its validation pattern | An unintended validation-pattern mismatch can make product information inconsistent. |
 | attribute_required_missing | Missing Mandatory Product Attribute Value | A genuinely required missing attribute value can leave product information incomplete. |
 | link_self_reference | Product refers to itself | An unresolved or circular product relationship can prevent a clear product family from being identified. |
 | variation_graph_cycle | Product relationships form a cycle | An unresolved or circular product relationship can prevent a clear product family from being identified. |
-| orphan_variant | Variant or group definition is missing | A missing product relationship can prevent a clear product family from being identified. |
+| variant_definition_missing | Variant or group definition is missing | A missing product relationship can prevent a clear product family from being identified. |
 | link_component_missing | Bundle or set member definition is missing | An unresolved or circular product relationship can prevent a clear product family from being identified. |
 | id_whitespace | Product ID contains internal whitespace | Intentional identifier formats need consistent representation across product-related data and integrations. |
 | id_emoji | Product ID contains emoji or pictographic characters | Unclear product IDs can prevent catalog records, prices, stock and product families from matching. |
@@ -57,7 +57,7 @@ Each check uses one canonical error code, serialized as `error_code` in reports.
 | content_short_description_coverage | Missing Description | Agentic commerce search uses description text to improve search results. A missing description impacts search quality. |
 | content_long_description_coverage | Missing Product Details | Agentic commerce search uses product details text to improve search results. Missing product details impacts search quality. |
 | missing_image_url | Product has no images | Agentic commerce search may use images to increase contextual search quality. |
-| image_bad_scheme | Image reference is empty or malformed | A missing required image or malformed reference may reduce usable image information if images are used for this site. |
+| image_path_invalid | Image reference is empty or malformed | A missing required image or malformed reference may reduce usable image information if images are used for this site. |
 | image_missing_extension | Image path needs a compatibility review | Some source image paths may need Salesforce to review the intended image selection and pipeline configuration. |
 
 ## Review search and selling settings
@@ -78,7 +78,7 @@ Each check uses one canonical error code, serialized as `error_code` in reports.
 | invalid_quantity_type | Inventory quantities are not valid numbers | Missing or inconsistent stock information can affect whether products are available for sale. |
 | inventory_availability_invalid_bool | Invalid Inventory Availability Settings | Missing or inconsistent stock information can affect whether products are available for sale. |
 | inventory_empty_blackout | Assigned inventory list is empty with Default In Stock turned off | Missing or inconsistent stock information can affect whether products are available for sale. |
-| negative_price | Price entries have missing IDs or nonnumeric values | An unresolved price book setup can affect available prices or which products can be sold. |
+| price_record_invalid | Price entries have missing IDs or nonnumeric values | An unresolved price book setup can affect available prices or which products can be sold. |
 | price_tier_qty_invalid | Price tier quantities are invalid | An unresolved price book setup can affect available prices or which products can be sold. |
 | price_currency_invalid | Price book currency is absent or malformed | An unresolved price book setup can affect available prices or which products can be sold. |
 | price_duplicate_entry | Repeated price entries for the same product and tier | An unresolved price book setup can affect available prices or which products can be sold. |

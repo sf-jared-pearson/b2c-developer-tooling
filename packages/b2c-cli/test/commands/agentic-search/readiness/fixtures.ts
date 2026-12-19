@@ -104,7 +104,7 @@ export function sampleReport(overrides: Partial<ReadinessReport> = {}): Readines
     }),
     reportCheck({error_code: 'missing_id'}),
     reportCheck({
-      error_code: 'invalid_numeric_type',
+      error_code: 'attribute_type_mismatch',
       status: 'not_assessed',
       title: 'Custom attribute value types',
       missing_inputs: ['Export the system object type extensions.'],

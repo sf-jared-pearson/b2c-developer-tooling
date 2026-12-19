@@ -47,7 +47,7 @@ const SOURCE_INTRINSIC_CATALOG_CHECKS: ReadonlySet<string> = new Set([
   'link_self_reference',
   'link_duplicate_reference',
   'category_duplicate',
-  'image_bad_scheme',
+  'image_path_invalid',
   'image_missing_extension',
 ]);
 
@@ -152,7 +152,7 @@ function reviewScope(dataset: Dataset, checks: ReportCheck[], gaps: string[]): R
   }
   if (dataset.pricebooks.length > 0) {
     for (const id of [
-      'negative_price',
+      'price_record_invalid',
       'price_tier_qty_invalid',
       'price_currency_invalid',
       'price_duplicate_entry',

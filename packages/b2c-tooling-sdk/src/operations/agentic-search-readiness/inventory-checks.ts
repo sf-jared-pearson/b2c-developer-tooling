@@ -16,7 +16,7 @@ import {
   INVALID_QUANTITY_TYPE,
   INVENTORY_AVAILABILITY_INVALID_BOOL,
   INVENTORY_EMPTY_BLACKOUT,
-  NEGATIVE_PRICE,
+  PRICE_RECORD_INVALID,
   PRICE_TIER_QTY_INVALID,
   PRICE_CURRENCY_INVALID,
   PRICE_DUPLICATE_ENTRY,
@@ -360,7 +360,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     : ["Download the relevant books and their parents using Business Manager's Price Books Export."];
   const entriesOf = (book: Pricebook): Array<Partial<PricebookEntry>> => book.entries;
 
-  // negative_price
+  // price_record_invalid
   const malformed: string[] = [];
   const malformedMetrics = new ScopeMetrics({
     unit: 'price_entries',
@@ -383,7 +383,7 @@ export function runPricebookChecks(dataset: Dataset, options: {startedAt: Date})
     });
   }
   checks.push(
-    createResult(NEGATIVE_PRICE, malformed, {
+    createResult(PRICE_RECORD_INVALID, malformed, {
       missingInputs: [
         ...missing,
         ...(unknownRepresentation ? ['A price representation outside amount/percentage needs an adapter'] : []),

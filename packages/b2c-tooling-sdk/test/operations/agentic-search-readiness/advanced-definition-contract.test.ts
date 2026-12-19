@@ -18,7 +18,7 @@ import {
 import {runSearchConfigChecks} from '../../../src/operations/agentic-search-readiness/search-config-checks.js';
 
 const ADVANCED_IDS = new Set([
-  'invalid_numeric_type',
+  'attribute_type_mismatch',
   'attribute_value_not_allowed',
   'attribute_value_out_of_bounds',
   'attribute_value_pattern_mismatch',
@@ -63,7 +63,7 @@ describe('operations/agentic-search-readiness/advanced-definition-contract', () 
 
     it('keeps the partner error codes and Business Manager steps of the advanced definitions', () => {
       const expectedCodes: Record<string, string> = {
-        invalid_numeric_type: 'invalid_numeric_type',
+        attribute_type_mismatch: 'attribute_type_mismatch',
         attribute_value_not_allowed: 'attribute_value_not_allowed',
         attribute_value_out_of_bounds: 'attribute_value_out_of_bounds',
         attribute_value_pattern_mismatch: 'attribute_value_pattern_mismatch',
@@ -96,7 +96,7 @@ describe('operations/agentic-search-readiness/advanced-definition-contract', () 
       for (const id of ADVANCED_IDS) expect(ids).to.include(id);
       expect(new Set(ids)).to.deep.equal(new Set(CHECK_DEFINITIONS.keys()));
       expect(result.schema_version).to.equal(2);
-      const invalid = checks.find((check) => check.error_code === 'invalid_numeric_type')!;
+      const invalid = checks.find((check) => check.error_code === 'attribute_type_mismatch')!;
       expect(invalid.status).to.equal('failed');
       expect(invalid.findings[0].count).to.equal(1);
       expect(invalid.findings[0].examples[0]).to.contain('count');

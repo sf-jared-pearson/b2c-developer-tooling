@@ -215,7 +215,7 @@ describe('operations/agentic-search-readiness/native-engine', () => {
       expect(checks['price_base_qty_one_missing'].findings).to.deep.equal([]);
       expect(checks['price_base_qty_one_missing'].affected_scope!.assessed_count).to.equal(2);
       expect(result.review_scope.required_check_ids).to.not.include('price_base_qty_one_missing');
-      expect(checks['negative_price'].status).to.equal('passed');
+      expect(checks['price_record_invalid'].status).to.equal('passed');
       expect(result.tool_version).to.equal(RULES_VERSION);
       expect(result.input_format).to.equal('Business Manager exports (XML)');
     });
@@ -308,7 +308,7 @@ describe('operations/agentic-search-readiness/native-engine', () => {
         'link_self_reference',
         'link_duplicate_reference',
         'category_duplicate',
-        'image_bad_scheme',
+        'image_path_invalid',
       ]) {
         expect(checks[key].status, key).to.equal('failed');
         expect(checks[key].findings, key).to.not.be.empty;
@@ -589,7 +589,7 @@ describe('operations/agentic-search-readiness/native-engine', () => {
       });
       const checks = byId(result);
       expect(checks['invalid_quantity_type'].status).to.equal('passed');
-      expect(checks['negative_price'].status).to.equal('passed');
+      expect(checks['price_record_invalid'].status).to.equal('passed');
       expect(checks['product_name_missing'].status).to.equal('not_assessed');
       expect(checks['missing_image_url'].status).to.equal('not_assessed');
       expect(result.assessment_complete).to.equal(false);
