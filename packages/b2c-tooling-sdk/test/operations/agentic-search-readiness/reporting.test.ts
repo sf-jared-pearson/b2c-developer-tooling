@@ -173,10 +173,41 @@ describe('operations/agentic-search-readiness/reporting', () => {
       update(value, {assessment_complete: true, review_scope: {incomplete_check_ids: []}});
       const output = reporting.renderHtml(value);
       expect(output).to.contain('Export review completed');
-      expect(output).to.contain('Checks partially assessed or not assessed');
+      expect(output).to.contain('<section class="missing"><details><summary>Checks partially assessed</summary>');
+      expect(output).not.to.contain('Checks not assessed');
       expect(output).to.contain('Optional variation coverage');
       expect(output).to.contain('Partially assessed: 1 product family assessed');
       expect(output).not.to.contain('Information Needed');
+    });
+
+    it('renders partial and unassessed checks in separate matching sections', () => {
+      const value = resultWith(
+        check('variation_definition_invalid', 'partial', {
+          title: 'Partial variation coverage',
+          findings: [],
+          missing_inputs: ['Supply remaining families.'],
+          affected_scope: {unit: 'product_families', assessed_count: 1},
+        }),
+        check('missing_id', 'not_assessed', {
+          title: 'Unassessed identity coverage',
+          findings: [],
+          missing_inputs: ['Supply product IDs.'],
+        }),
+      );
+      update(value, {assessment_complete: true, review_scope: {incomplete_check_ids: []}});
+      const output = reporting.renderHtml(value);
+      const sections = [...output.matchAll(/<section class="missing">([\s\S]*?)<\/section>/g)].map((match) => match[1]);
+      expect(sections).to.have.length(2);
+      expect(sections[0]).to.contain('<details><summary>Checks partially assessed</summary>');
+      expect(sections[0]).to.contain('<ul class="missing-list">');
+      expect(sections[0]).to.contain('Partial variation coverage');
+      expect(sections[0]).to.contain('Supply remaining families.');
+      expect(sections[0]).not.to.contain('Unassessed identity coverage');
+      expect(sections[1]).to.contain('<details><summary>Checks not assessed</summary>');
+      expect(sections[1]).to.contain('<ul class="missing-list">');
+      expect(sections[1]).to.contain('Unassessed identity coverage');
+      expect(sections[1]).to.contain('Supply product IDs.');
+      expect(sections[1]).not.to.contain('Partial variation coverage');
     });
 
     it('does not infer partial HTML coverage from a not assessed count', () => {
@@ -356,7 +387,8 @@ describe('operations/agentic-search-readiness/reporting', () => {
       }
       const output = reporting.renderHtml(value);
       expect(output).to.contain('Checks not assessed');
-      expect(output).to.contain('need information that wasn&#x27;t supplied');
+      expect(output).to.contain('needed information wasn&#x27;t supplied');
+      expect(output).not.to.contain('Checks partially assessed');
       expect(output).to.contain('Optional launch language check');
       expect(output).to.not.contain('Information Needed');
     });

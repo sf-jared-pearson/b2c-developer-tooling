@@ -156,6 +156,8 @@ For a check not assessed, say which of these it is (REVIEW.md has the details):
 
 "Not assessed" is neither a pass nor a fail.
 
+The HTML report lists optional coverage limitations in separate expandable **Checks partially assessed** and **Checks not assessed** sections, omitting empty sections. Required missing information stays under **Information Needed**.
+
 ## Step 6: Wrap up
 
 Tell the user what is in the working folder: the exports in `exports/<round>`, and the report in `reports/<round>` (`results.html`, `results.json`, `checks.csv`, and `affected-products.csv` when a check has affected items).
