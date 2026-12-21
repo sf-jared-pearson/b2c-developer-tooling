@@ -140,6 +140,88 @@ function steps(output: string): string {
 
 describe('operations/agentic-search-readiness/reporting', () => {
   describe('ReportingTest', () => {
+    it('renders explicit partial coverage without adding a finding or CSV repair row', () => {
+      const value = resultWith(
+        check('variation_definition_invalid', 'partial', {
+          title: 'Partially verified variations',
+          description: 'No issues found in the verified families.',
+          findings: [],
+          missing_inputs: ['Supply definitions for <unverified>.'],
+          affected_scope: {unit: 'product_families', assessed_count: 2, affected_count: 0},
+        }),
+      );
+      const output = reporting.renderHtml(value);
+      expect(output).to.contain('More information is needed');
+      expect(output).to.contain('Partially verified variations');
+      expect(output).to.contain('Partially assessed: 2 product families assessed');
+      expect(output).to.contain('No issues found in the verified families.');
+      expect(output).to.contain('Supply definitions for &lt;unverified&gt;.');
+      expect(output).not.to.contain('Start with these actions');
+      expect(reporting.findingRows(value)).to.deep.equal([]);
+      expect(parseCsv(reporting.renderCsv(value))).to.deep.equal([]);
+    });
+
+    it('keeps optional partial coverage separate from a completed baseline review', () => {
+      const value = resultWith(
+        check('variation_definition_invalid', 'partial', {
+          title: 'Optional variation coverage',
+          findings: [],
+          missing_inputs: ['Supply the remaining families.'],
+          affected_scope: {unit: 'product_families', assessed_count: 1, affected_count: 0},
+        }),
+      );
+      update(value, {assessment_complete: true, review_scope: {incomplete_check_ids: []}});
+      const output = reporting.renderHtml(value);
+      expect(output).to.contain('Export review completed');
+      expect(output).to.contain('Checks partially assessed or not assessed');
+      expect(output).to.contain('Optional variation coverage');
+      expect(output).to.contain('Partially assessed: 1 product family assessed');
+      expect(output).not.to.contain('Information Needed');
+    });
+
+    it('does not infer partial HTML coverage from a not assessed count', () => {
+      const value = resultWith(
+        check('missing_id', 'not_assessed', {
+          findings: [],
+          missing_inputs: ['Supply the catalog.'],
+          affected_scope: {unit: 'products', assessed_count: 2},
+        }),
+      );
+      expect(reporting.renderHtml(value)).not.to.contain('Partially assessed:');
+    });
+
+    it('renders required partial coverage as information needed without suppressing findings', () => {
+      const value = resultWith(
+        check('missing_id', 'partial', {
+          title: 'Required identity coverage',
+          findings: [],
+          missing_inputs: ['Supply remaining definitions.'],
+          affected_scope: {unit: 'product_definitions', assessed_count: 3, affected_count: 0},
+        }),
+        check('invalid_id_format', 'failed', {missing_inputs: ['Confirm other IDs.']}),
+        check('id_duplicate', 'review', {missing_inputs: ['Confirm other catalogs.']}),
+      );
+      update(value, {
+        assessment_complete: false,
+        review_scope: {required_check_ids: ['missing_id'], incomplete_check_ids: ['missing_id']},
+      });
+      const output = reporting.renderHtml(value);
+      expect(output).to.contain('Review Status: Incomplete');
+      expect(output).to.contain('Information Needed');
+      expect(output).to.contain('Required identity coverage');
+      expect(output).to.contain('Partially assessed: 3 product definitions assessed');
+      expect(output).to.contain('Confirm other IDs.');
+      expect(output).to.contain('Confirm other catalogs.');
+      expect(reporting.findingRows(value).map((row) => row.error_code)).to.have.members([
+        'invalid_id_format',
+        'id_duplicate',
+      ]);
+      expect(parseCsv(reporting.renderCsv(value)).map((row) => row.error_code)).to.have.members([
+        'invalid_id_format',
+        'id_duplicate',
+      ]);
+    });
+
     it('serializes the canonical error code without a legacy identifier', () => {
       const result = new CheckResult({
         definition: CHECK_DEFINITIONS.get('missing_id')!,

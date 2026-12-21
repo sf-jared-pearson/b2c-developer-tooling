@@ -21,6 +21,7 @@ const STATUS_LABELS: Record<string, string> = {
   failed: 'failed',
   review: 'to review',
   passed: 'passed',
+  partial: 'partially assessed',
   not_applicable: 'not applicable',
   not_assessed: 'not assessed',
 };
@@ -87,16 +88,9 @@ export default class AgenticSearchReadinessShow extends BaseCommand<typeof Agent
   private printCheck(report: ReadinessReport, check: ReportCheck, directory: string): void {
     const row = findingRows(report).find((item) => item.error_code === check.error_code);
     const scope = check.affected_scope;
-    const partial = check.status === 'not_assessed' && (scope.assessed_count ?? 0) > 0;
+    const partial = check.status === 'partial';
     ux.stdout(`${safe(check.error_code)}: ${safe(check.title)}`);
-    ux.stdout(
-      `Status: ${partial ? 'partially assessed' : (STATUS_LABELS[check.status] ?? safe(check.status))} · ${safe(check.priority)}`,
-    );
-    if (partial) {
-      ux.stdout(
-        `Assessed: ${scope.assessed_count} ${safe(scope.unit.replaceAll('_', ' '))}; no issues found in these comparisons. Other comparisons remain unverified.`,
-      );
-    }
+    ux.stdout(`Status: ${STATUS_LABELS[check.status] ?? safe(check.status)} · ${safe(check.priority)}`);
     if (check.customer_advice.importance) ux.stdout(`Importance: ${safe(check.customer_advice.importance)}`);
     ux.stdout(`\n${safe(check.description)}`);
     if (check.customer_advice.potential_impact) ux.stdout(`\nImpact: ${safe(check.customer_advice.potential_impact)}`);
@@ -190,21 +184,25 @@ export default class AgenticSearchReadinessShow extends BaseCommand<typeof Agent
     }
 
     const required = new Set(report.review_scope.required_check_ids);
-    const unassessed = report.checks
-      .filter((check) => check.status === 'not_assessed')
-      .sort((a, b) => Number(!required.has(a.error_code)) - Number(!required.has(b.error_code)));
-    if (unassessed.length > 0) {
-      ux.stdout(`\nNot assessed: ${unassessed.length}`);
+    for (const [status, heading] of [
+      ['partial', 'Partially assessed'],
+      ['not_assessed', 'Not assessed'],
+    ] as const) {
+      const unassessed = report.checks
+        .filter((check) => check.status === status)
+        .sort((a, b) => Number(!required.has(a.error_code)) - Number(!required.has(b.error_code)));
+      if (unassessed.length === 0) continue;
+      ux.stdout(`\n${heading}: ${unassessed.length}`);
       for (const check of unassessed) {
         const markers: string[] = [];
         if (required.has(check.error_code)) markers.push('required for this review');
         const assessed = check.affected_scope.assessed_count ?? 0;
-        if (assessed > 0)
+        if (check.status === 'partial')
           markers.push(`partially assessed: ${assessed} ${safe(check.affected_scope.unit.replaceAll('_', ' '))}`);
         const named = check.missing_inputs.filter((input) => NAMED_ITEM.test(input)).length;
         if (named > 0) {
           markers.push(
-            `stopped by ${plural(named, 'named item')}${assessed > 0 ? '; other comparisons remain unverified' : '; how much else was compared is not reported'}`,
+            `stopped by ${plural(named, 'named item')}${check.status === 'partial' ? '; other comparisons remain unverified' : '; how much else was compared is not reported'}`,
           );
         }
         const marker = markers.length > 0 ? ` [${markers.join('; ')}]` : '';
