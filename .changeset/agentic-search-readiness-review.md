@@ -17,6 +17,6 @@ The `variant_definition_missing` error code identifies references to variants or
 
 The `image_path_invalid` error code identifies empty or malformed image references and unsupported URL schemes; native relative image paths remain accepted.
 
-Variation checks warn about missing variation definitions and retain results for families that can be checked, with explicit scope exclusions. Group checks are not applicable when no groups exist, and readiness reports avoid duplicate missing-value requests. Invalid-value coverage limitations identify the variant and missing variation attribute after checking the base-product fallback.
+Variation checks report missing variation attribute definitions as `variation_attribute_missing` and retain results for families that can be checked, with explicit scope exclusions. Group checks are not applicable when no groups exist, and readiness reports avoid duplicate missing-value requests. Invalid-value coverage limitations identify the variant and missing variation attribute after checking the base-product fallback.
 
 Variation readiness checks use explicit `partial` status when some comparisons passed but gaps remain. JSON, HTML, and terminal summaries preserve assessed counts and distinguish partial assessment from checks that could not run. HTML reports separate partially assessed and not assessed checks into matching expandable sections so coverage limitations are easier to review.

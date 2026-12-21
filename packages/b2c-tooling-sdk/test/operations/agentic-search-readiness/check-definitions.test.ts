@@ -67,7 +67,7 @@ const CANONICAL_CODES = [
   'price_parent_cycle',
   'price_parent_missing',
   'price_base_qty_one_missing',
-  'variation_definition_missing',
+  'variation_attribute_missing',
   'variation_definition_invalid',
   'variation_value_missing',
   'variation_value_invalid',
