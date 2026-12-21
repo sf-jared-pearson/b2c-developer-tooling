@@ -629,8 +629,8 @@ describe('operations/agentic-search-readiness/attribute-checks', () => {
         '2022-10-10T05:00:00.000-1400',
       ]) {
         const checks = await assess(typeDefinition('datetime'), single(value));
-        expect(checks['SRC-ATTR-TYPE'].status, value).to.equal('passed');
-        expect(checks['SRC-ATTR-TYPE'].affectedEntities, value).to.have.length(0);
+        expect(checks['attribute_type_mismatch'].status, value).to.equal('passed');
+        expect(checks['attribute_type_mismatch'].affectedEntities, value).to.have.length(0);
       }
     });
 
