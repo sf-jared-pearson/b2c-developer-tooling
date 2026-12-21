@@ -15,9 +15,9 @@
 import {getOrCreate, repr, sortedStrings, strip, tupleKey, unique} from './compat.js';
 import {
   CHECK_DEFINITIONS,
+  VARIATION_ATTRIBUTE_MISSING,
   VARIATION_COMBINATION_DUPLICATE,
   VARIATION_DEFINITION_INVALID,
-  VARIATION_DEFINITION_MISSING,
   VARIATION_GROUP_MISMATCH,
   VARIATION_VALUE_INVALID,
   VARIATION_VALUE_MISSING,
@@ -39,7 +39,7 @@ import {buildSourceScope, relationshipScopeGap} from './source-scope.js';
 export const GUIDANCE_ADDITIONS: ReadonlyMap<string, CheckDefinition> = new Map(
   [
     'variation_definition_invalid',
-    'variation_definition_missing',
+    'variation_attribute_missing',
     'variation_value_missing',
     'variation_value_invalid',
     'variation_combination_duplicate',
@@ -238,7 +238,7 @@ export function createResult(
   const exclusionNotes =
     exclusions.length > 0
       ? [
-          `Excluded ${exclusions.length} base-product ${exclusions.length === 1 ? 'family' : 'families'} (examples: ${sortedStrings(exclusions).slice(0, 10).map(repr).join(', ')}): missing variation definitions are reported by variation_definition_missing; their comparisons remain unverified.`,
+          `Excluded ${exclusions.length} base-product ${exclusions.length === 1 ? 'family' : 'families'} (examples: ${sortedStrings(exclusions).slice(0, 10).map(repr).join(', ')}): missing variation definitions are reported by variation_attribute_missing; their comparisons remain unverified.`,
         ]
       : [];
   if (exclusions.length > 0 && metrics.assessed.size === 0) missing.push(...exclusionNotes);
@@ -722,7 +722,7 @@ export function runVariationChecks(dataset: Dataset): CheckResult[] {
   }
   return [
     createResult(
-      VARIATION_DEFINITION_MISSING,
+      VARIATION_ATTRIBUTE_MISSING,
       definitionMissingFindings,
       definitionMissingGaps,
       definitionMissingMetrics,

@@ -206,17 +206,17 @@ describe('search-readiness variation checks', () => {
       expect(check.affected_scope.affected_count, key).to.equal(0);
       expect(check.missing_inputs, key).to.deep.equal([]);
       expect(check.affected_scope.excluded_count, key).to.equal(1);
-      expect(check.affected_scope.scope_notes.join(' '), key).to.include('variation_definition_missing');
+      expect(check.affected_scope.scope_notes.join(' '), key).to.include('variation_attribute_missing');
       expect(check.affected_scope.scope_notes.join(' '), key).to.include('incomplete');
     }
-    const missing = result['variation_definition_missing']?.toJson();
+    const missing = result['variation_attribute_missing']?.toJson();
     expect(missing, 'registered missing-definition check').not.to.equal(undefined);
     expect(missing!.status).to.equal('failed');
     expect(missing!.priority).to.equal('WARNING');
     expect(missing!.affected_scope.assessed_count).to.equal(2);
     expect(missing!.affected_scope.affected_count).to.equal(1);
     expect(missing!.findings[0].examples.join(' ')).to.include('incomplete');
-    expect(result['variation_definition_missing'].affectedEntities.map((entity) => entity.productId)).to.deep.equal([
+    expect(result['variation_attribute_missing'].affectedEntities.map((entity) => entity.productId)).to.deep.equal([
       'incomplete',
     ]);
     const html = renderHtml({checks: Object.values(result).map((check) => check.toJson())});
@@ -245,7 +245,7 @@ describe('search-readiness variation checks', () => {
       expect(check.status, id).to.equal('not_assessed');
       expect(check.affected_scope.assessed_count, id).to.equal(null);
       expect(check.affected_scope.excluded_count, id).to.equal(1);
-      expect(check.missing_inputs.join(' '), id).to.include('variation_definition_missing');
+      expect(check.missing_inputs.join(' '), id).to.include('variation_attribute_missing');
     }
   });
 
@@ -264,7 +264,7 @@ describe('search-readiness variation checks', () => {
     expect(renderHtml({checks: [check]})).to.include(
       'No issues found in 1 product family; however, other comparisons remain unverified.',
     );
-    expect(result['variation_definition_missing'].status).to.equal('passed');
+    expect(result['variation_attribute_missing'].status).to.equal('passed');
   });
 
   it('keeps actual groups unassessed when their family dimensions are missing', () => {
@@ -288,9 +288,9 @@ describe('search-readiness variation checks', () => {
         product('v', {color: 'red'}),
       ]),
     );
-    expect(result['variation_definition_missing']?.status).to.equal('failed');
-    expect(result['variation_definition_missing'].toJson().affected_scope.assessed_count).to.equal(1);
-    expect(result['variation_group_mismatch'].missingInputs.join(' ')).to.include('variation_definition_missing');
+    expect(result['variation_attribute_missing']?.status).to.equal('failed');
+    expect(result['variation_attribute_missing'].toJson().affected_scope.assessed_count).to.equal(1);
+    expect(result['variation_group_mismatch'].missingInputs.join(' ')).to.include('variation_attribute_missing');
   });
 
   it('does not flag missing shared definitions as absent local declarations', () => {
@@ -300,13 +300,13 @@ describe('search-readiness variation checks', () => {
         product('v', {color: 'red'}),
       ]),
     );
-    expect(result['variation_definition_missing']?.status).to.equal('passed');
+    expect(result['variation_attribute_missing']?.status).to.equal('passed');
     expect(result['variation_definition_invalid'].status).to.equal('not_assessed');
   });
 
   it('checks declarations on a group-only base even when the group export is missing', () => {
     const result = checks(dataset([product('base', {}, {variationGroups: ['absent-group']})]));
-    expect(result['variation_definition_missing'].status).to.equal('failed');
+    expect(result['variation_attribute_missing'].status).to.equal('failed');
     expect(result['variation_group_mismatch'].status).to.equal('not_assessed');
   });
 
@@ -317,7 +317,7 @@ describe('search-readiness variation checks', () => {
       createCatalog({catalogId: 'store', source: 'store.xml', assignments: [['absent-group', 'category']]}),
     );
     const result = checks(data, {siteId: 'S'});
-    expect(result['variation_definition_missing'].status).to.equal('failed');
+    expect(result['variation_attribute_missing'].status).to.equal('failed');
     expect(result['variation_group_mismatch'].status).to.equal('not_assessed');
   });
 
@@ -325,8 +325,8 @@ describe('search-readiness variation checks', () => {
     const group = product('group', {color: 'red'}, {variants: ['v']});
     group.productType = 'variation-group';
     const result = checks(dataset([group, product('v', {color: 'red'})]));
-    expect(result['variation_definition_missing'].status).to.equal('not_assessed');
-    expect(result['variation_definition_missing'].findings).to.deep.equal([]);
+    expect(result['variation_attribute_missing'].status).to.equal('not_assessed');
+    expect(result['variation_attribute_missing'].findings).to.deep.equal([]);
     expect(result['variation_group_mismatch'].status).to.equal('not_assessed');
   });
 
@@ -498,7 +498,7 @@ describe('search-readiness variation checks', () => {
       const results = serialized.checks.filter((check: {error_code: string}) =>
         [
           'variation_definition_invalid',
-          'variation_definition_missing',
+          'variation_attribute_missing',
           'variation_value_missing',
           'variation_value_invalid',
           'variation_combination_duplicate',
@@ -897,7 +897,7 @@ describe('search-readiness variation checks', () => {
       const prepared = prepareDataset(createParsingResult({dataset: data}), {siteId: '', catalogIds: []});
       for (const check of Object.values(checks(prepared))) {
         const label = `reverse=${reverse} ${check.errorCode}`;
-        if (check.errorCode === 'variation_definition_missing') {
+        if (check.errorCode === 'variation_attribute_missing') {
           expect(check.status, label).to.equal('passed');
           expect(check.toJson().affected_scope.assessed_count, label).to.equal(1);
           continue;
@@ -924,7 +924,7 @@ describe('search-readiness variation checks', () => {
     const result = checks(data, {catalogIds: ['catalog', 'other']});
     for (const check of Object.values(result)) {
       expect(check.status, check.errorCode).to.equal(
-        check.errorCode === 'variation_definition_missing'
+        check.errorCode === 'variation_attribute_missing'
           ? 'passed'
           : check.errorCode === 'variation_group_mismatch'
             ? 'not_applicable'
