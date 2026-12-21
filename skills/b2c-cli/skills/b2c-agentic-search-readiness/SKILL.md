@@ -7,11 +7,11 @@ description: Review a B2C Commerce site's catalog data before Agentic Commerce S
 
 Agentic Commerce Search reads a site's products, categories, attributes, prices, stock, and search settings from B2C Commerce. This skill checks, before onboarding starts, that a site's exports can be read that way. It uses three beta CLI commands that run on the user's local files, make no network calls, and change nothing:
 
-| Command                                           | What it does                                                                                                       |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Command | What it does |
+|---|---|
 | `b2c agentic-search readiness inspect <paths...>` | Lists the catalogs, price books, inventory lists, and sites in the exports, and what a complete review still needs |
-| `b2c agentic-search readiness check <paths...>`   | Runs the review (rules version 1.2.0) and writes the report folder                                                 |
-| `b2c agentic-search readiness show <report>`      | Summarizes a report, or one check with `--check <error_code>`                                                      |
+| `b2c agentic-search readiness check <paths...>` | Runs the review (rules version 1.2.0) and writes the report folder |
+| `b2c agentic-search readiness show <report>` | Summarizes a report, or one check with `--check <error_code>` |
 
 > **Tip:** If `b2c` is not installed globally, use `npx @salesforce/b2c-cli` instead (for example, `npx @salesforce/b2c-cli search readiness inspect ./exports`).
 
@@ -65,7 +65,6 @@ Each export runs a job on the instance, and the CLI deletes the archive from the
    ```
 
    This selects only the units the review reads. Don't add `--global-data all` or other site units: they bring users, service credentials, and customer data into the folder and add nothing to the review.
-
 4. **Read the site's catalog.** Run `b2c agentic-search readiness inspect ./exports/<round> --site-id <site-id>`. It shows the site's assigned catalog, price books, and inventory list. The assigned catalog is the storefront catalog. Its products are often defined in a separate master catalog, which the site settings don't name. Ask the user for the master catalog IDs (Business Manager > Merchant Tools > Products and Catalogs > Catalogs lists every catalog). When the user doesn't know, export the storefront catalog first: when `inspect` shows it defines no products, a master catalog is missing.
 5. **Export the catalogs.**
 
@@ -96,11 +95,11 @@ Always pass `--site-id`. Without it, when the exports hold more than one site, t
 
 The exit code says what happened:
 
-| Exit code | Meaning                                                    | What to do                                                               |
-| --------- | ---------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 0         | The review ran and flagged no checks                       | Go to step 4. Checks can still be not assessed.                          |
-| 1         | The review ran and flagged checks                          | Go to step 4.                                                            |
-| 2         | An input problem stopped the review; no report was written | Read the message and fix the input (below). Rerun with a new `--output`. |
+| Exit code | Meaning | What to do |
+|---|---|---|
+| 0 | The review ran and flagged no checks | Go to step 4. Checks can still be not assessed. |
+| 1 | The review ran and flagged checks | Go to step 4. |
+| 2 | An input problem stopped the review; no report was written | Read the message and fix the input (below). Rerun with a new `--output`. |
 
 Common exit 2 messages:
 
@@ -154,10 +153,6 @@ For a check not assessed, say which of these it is (REVIEW.md has the details):
 - **An export is missing.** Name the export, and offer to get it and run again.
 - **The data doesn't record it.** Customer intent, such as the launch languages, the primary price book, or which products must be in stock, isn't in the exports. Running again won't change it; note it as a question for the merchant or the onboarding team.
 - **Specific products stopped the check.** The summary shows "stopped by N named items": the missing inputs name products, not a whole export. The check ran, and these products kept it from completing. Say so plainly, rather than letting "not assessed" sound like it never ran, and name the products. Variation checks use explicit JSON status `partial` when some comparisons passed but gaps remain. When the report shows "partially assessed", state the retained assessed counts and that no issues were found in those comparisons; other comparisons remain unverified. Otherwise, do not infer how much was checked. Do not call the full catalog passed.
-
-For variation checks, no variation groups means group mismatch is not applicable, not missing input. Missing variant values belong to `SRC-VAR-VALUE-MISSING`; when invalid-value coverage references that finding, explain the limitation without asking for the same correction again.
-
-`SRC-VAR-DEFINITION-MISSING` flags families that declare variants or groups but supply no variation attribute definitions. Review this warning once. Existing checks exclude those families and reference it in scope notes; a pass covers only their assessed families. When all applicable families are excluded, the dependent checks remain not assessed. Verify complete exports and Business Manager setup before correcting declarations. Missing shared definitions and conflicting snapshots remain information gaps.
 
 "Not assessed" is neither a pass nor a fail.
 
