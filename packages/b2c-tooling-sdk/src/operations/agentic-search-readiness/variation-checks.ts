@@ -253,7 +253,7 @@ export function createResult(
   const descriptions: Record<string, string> = {
     failed: definition.description,
     review: definition.description,
-    partial: 'Partially assessed: no issue found in the assessed comparisons; other comparisons remain unverified.',
+    partial: 'No issues found in assessed comparisons; however, other comparisons remain unverified.',
     not_assessed: `Not assessed: ${missing.join('; ')}`,
     passed:
       'No issue found in the assessed supplied base-product families; omitted catalogs and live data were not assessed.',
@@ -603,7 +603,9 @@ export function runVariationChecks(dataset: Dataset): CheckResult[] {
               productId: childId,
               source: child.source,
             });
-            valueInvalidGaps.push('Missing values were excluded from the comparisons and remain unverified.');
+            valueInvalidGaps.push(
+              `Variant ${repr(childId)} cannot be checked for invalid variation values because variation attribute ${repr(dimension.variationId)} is missing from the supplied exports, even after checking the base product for a fallback value.`,
+            );
             combinationDuplicateGaps.push(
               `Variant ${repr(childId)} cannot be checked for duplicate variation combinations because a variation attribute value is missing from the supplied exports, even after checking the base product for a fallback value.`,
             );
