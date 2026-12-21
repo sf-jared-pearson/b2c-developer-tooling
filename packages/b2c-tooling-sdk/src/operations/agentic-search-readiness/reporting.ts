@@ -180,6 +180,7 @@ function missingChecks(result: ReportInput): ReportCheckInput[] {
   return (result.checks ?? []).filter(
     (check) =>
       check.status === 'not_assessed' ||
+      check.status === 'partial' ||
       (required.has(check.error_code ?? '') && (check.missing_inputs ?? []).length > 0),
   );
 }
@@ -234,7 +235,7 @@ function reviewStatus(result: ReportInput, rows: FindingRow[]): [string, string]
     return [
       'Export review completed',
       'No findings were produced in the selected review.' +
-        (missing ? ' Additional checks remain unassessed; see the coverage limitations below.' : '') +
+        (missing ? ' Additional checks remain incomplete; see the coverage limitations below.' : '') +
         ' This does not certify overall Agentic Commerce Search readiness or model quality.',
     ];
   }
@@ -409,7 +410,7 @@ function missingSection(result: ReportInput): string {
     const assessed = check.affected_scope?.assessed_count ?? 0;
     const unit = UNIT_LABELS[check.affected_scope?.unit ?? ''] ?? 'entities';
     const partial =
-      assessed > 0
+      check.status === 'partial'
         ? `<p>Partially assessed: ${grouped(assessed)} ${escapeHtml(assessed === 1 ? (SINGULAR_UNITS[unit] ?? unit) : unit)} assessed. ${escapeHtml(check.description ?? '')}</p>`
         : '';
     return (
@@ -432,7 +433,11 @@ function missingSection(result: ReportInput): string {
         '</ul></details></section>'
       : '';
     const optionalHtml = optionalRows.length
-      ? '<section class="missing"><details><summary>Checks not assessed</summary><p>These checks weren’t assessed because they’re beyond the scope of this review or because they need information that wasn&#x27;t supplied.</p>' +
+      ? '<section class="missing"><details><summary>' +
+        (missing.some((check) => check.status === 'partial' && !required.has(check.error_code ?? ''))
+          ? 'Checks partially assessed or not assessed'
+          : 'Checks not assessed') +
+        '</summary><p>These checks could not be fully assessed because they’re beyond the scope of this review or because they need information that wasn&#x27;t supplied.</p>' +
         '<ul class="missing-list">' +
         optionalRows.join('') +
         '</ul></details></section>'

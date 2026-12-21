@@ -259,7 +259,7 @@ describe('search-readiness variation checks', () => {
       ]),
     );
     const check = result['variation_definition_invalid'].toJson();
-    expect(check.status).to.equal('not_assessed');
+    expect(check.status).to.equal('partial');
     expect(check.affected_scope.assessed_count).to.equal(1);
     expect(renderHtml({checks: [check]})).to.include('1 product family assessed');
     expect(result['variation_definition_missing'].status).to.equal('passed');
@@ -356,7 +356,7 @@ describe('search-readiness variation checks', () => {
     expect(missing.affected_scope.affected_count).to.equal(1);
     expect(missing.affected_scope.occurrence_count).to.equal(1);
     const invalid = result['variation_value_invalid'].toJson();
-    expect(invalid.status).to.equal('not_assessed');
+    expect(invalid.status).to.equal('partial');
     expect(invalid.affected_scope.assessed_count).to.equal(1);
     expect(invalid.findings).to.deep.equal([]);
     expect(invalid.missing_inputs).to.deep.equal([
@@ -672,6 +672,35 @@ describe('search-readiness variation checks', () => {
     expect(checks(data)['variation_combination_duplicate'].status).to.equal('not_assessed');
     expect(checks(data)['variation_value_missing'].status).to.equal('failed');
     expect(checks(data)['variation_combination_duplicate'].affectedScope!.assessedCount).to.equal(0);
+  });
+
+  it('reports partial duplicate coverage when another variant cannot be compared', () => {
+    const check = checks(
+      dataset([
+        product('master', {}, {variants: ['red', 'blue', 'unknown'], variationAttributes: [dimension()]}),
+        product('red', {color: 'red'}),
+        product('blue', {color: 'blue'}),
+        product('unknown'),
+      ]),
+    )['variation_combination_duplicate'].toJson();
+    expect(check.status).to.equal('partial');
+    expect(check.affected_scope.assessed_count).to.equal(1);
+    expect(check.findings).to.deep.equal([]);
+    expect(check.missing_inputs).not.to.be.empty;
+  });
+
+  it('retains duplicate findings when another variant cannot be compared', () => {
+    const check = checks(
+      dataset([
+        product('master', {}, {variants: ['one', 'two', 'unknown'], variationAttributes: [dimension()]}),
+        product('one', {color: 'red'}),
+        product('two', {color: 'red'}),
+        product('unknown'),
+      ]),
+    )['variation_combination_duplicate'].toJson();
+    expect(check.status).to.equal('review');
+    expect(check.findings).not.to.be.empty;
+    expect(check.missing_inputs).not.to.be.empty;
   });
 
   it('accepts partial group restrictions', () => {

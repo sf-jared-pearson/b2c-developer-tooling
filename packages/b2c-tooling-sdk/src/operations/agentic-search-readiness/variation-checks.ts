@@ -223,7 +223,7 @@ function resolveVariationValues(
 
 /**
  * Builds one variation check result from its examples and gaps. Examples are sorted and deduplicated;
- * without examples, gaps leave the check not assessed.
+ * without examples, gaps distinguish partial from wholly unassessed comparisons.
  */
 export function createResult(
   definition: CheckDefinition,
@@ -248,15 +248,13 @@ export function createResult(
   }
   let status: CheckStatus;
   if (examples.length > 0) status = options.findingStatus ?? 'failed';
-  else if (missing.length > 0) status = 'not_assessed';
+  else if (missing.length > 0) status = metrics.assessed.size > 0 ? 'partial' : 'not_assessed';
   else status = metrics.assessed.size > 0 ? 'passed' : 'not_applicable';
   const descriptions: Record<string, string> = {
     failed: definition.description,
     review: definition.description,
-    not_assessed:
-      metrics.assessed.size > 0
-        ? 'Partially assessed: no issue found in the assessed comparisons; other comparisons remain unverified.'
-        : `Not assessed: ${missing.join('; ')}`,
+    partial: 'Partially assessed: no issue found in the assessed comparisons; other comparisons remain unverified.',
+    not_assessed: `Not assessed: ${missing.join('; ')}`,
     passed:
       'No issue found in the assessed supplied base-product families; omitted catalogs and live data were not assessed.',
     not_applicable: 'No applicable variation comparison was represented in the supplied exports.',
