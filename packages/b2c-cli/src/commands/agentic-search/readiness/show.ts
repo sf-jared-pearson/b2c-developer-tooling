@@ -127,7 +127,7 @@ export default class AgenticSearchReadinessShow extends BaseCommand<typeof Agent
 
     const missing = check.missing_inputs;
     if (missing.length > 0) {
-      ux.stdout(check.status === 'not_assessed' ? '\nWhy it was not assessed:' : '\nNot verified; still needs:');
+      ux.stdout(check.status === 'not_assessed' ? '\nWhy it was not assessed:' : '\nNot verified:');
       for (const input of missing.slice(0, MISSING_INPUT_LIMIT)) ux.stdout(`  - ${safe(input)}`);
       if (missing.length > MISSING_INPUT_LIMIT) {
         ux.stdout(`  ...and ${plural(missing.length - MISSING_INPUT_LIMIT, 'more missing input')}`);

@@ -261,7 +261,9 @@ describe('search-readiness variation checks', () => {
     const check = result['variation_definition_invalid'].toJson();
     expect(check.status).to.equal('partial');
     expect(check.affected_scope.assessed_count).to.equal(1);
-    expect(renderHtml({checks: [check]})).to.include('1 product family assessed');
+    expect(renderHtml({checks: [check]})).to.include(
+      'No issues found in 1 product family; however, other comparisons remain unverified.',
+    );
     expect(result['variation_definition_missing'].status).to.equal('passed');
   });
 
@@ -360,7 +362,7 @@ describe('search-readiness variation checks', () => {
     expect(invalid.affected_scope.assessed_count).to.equal(1);
     expect(invalid.findings).to.deep.equal([]);
     expect(invalid.missing_inputs).to.deep.equal([
-      'Missing values were excluded from the comparisons and remain unverified.',
+      "Variant 'missing' cannot be checked for invalid variation values because variation attribute 'color' is missing from the supplied exports, even after checking the base product for a fallback value.",
     ]);
     expect(invalid.missing_inputs.join(' ')).not.to.include("An exported value for 'missing'");
   });

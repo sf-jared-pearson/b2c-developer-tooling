@@ -411,7 +411,7 @@ function missingSection(result: ReportInput): string {
     const unit = UNIT_LABELS[check.affected_scope?.unit ?? ''] ?? 'entities';
     const partial =
       check.status === 'partial'
-        ? `<p>Partially assessed: ${grouped(assessed)} ${escapeHtml(assessed === 1 ? (SINGULAR_UNITS[unit] ?? unit) : unit)} assessed. ${escapeHtml(check.description ?? '')}</p>`
+        ? `<p>No issues found in ${grouped(assessed)} ${escapeHtml(assessed === 1 ? (SINGULAR_UNITS[unit] ?? unit) : unit)}; however, other comparisons remain unverified.</p>`
         : '';
     return (
       `<li><strong>${escapeHtml(check.title === undefined ? 'Check not completed' : check.title)}</strong>` +

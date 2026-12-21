@@ -144,7 +144,7 @@ describe('operations/agentic-search-readiness/reporting', () => {
       const value = resultWith(
         check('variation_definition_invalid', 'partial', {
           title: 'Partially verified variations',
-          description: 'No issues found in the verified families.',
+          description: 'No issues found in assessed comparisons; however, other comparisons remain unverified.',
           findings: [],
           missing_inputs: ['Supply definitions for <unverified>.'],
           affected_scope: {unit: 'product_families', assessed_count: 2, affected_count: 0},
@@ -153,8 +153,8 @@ describe('operations/agentic-search-readiness/reporting', () => {
       const output = reporting.renderHtml(value);
       expect(output).to.contain('More information is needed');
       expect(output).to.contain('Partially verified variations');
-      expect(output).to.contain('Partially assessed: 2 product families assessed');
-      expect(output).to.contain('No issues found in the verified families.');
+      expect(output).to.contain('No issues found in 2 product families; however, other comparisons remain unverified.');
+      expect(output).not.to.contain('Partially assessed:');
       expect(output).to.contain('Supply definitions for &lt;unverified&gt;.');
       expect(output).not.to.contain('Start with these actions');
       expect(reporting.findingRows(value)).to.deep.equal([]);
@@ -176,7 +176,7 @@ describe('operations/agentic-search-readiness/reporting', () => {
       expect(output).to.contain('<section class="missing"><details><summary>Checks partially assessed</summary>');
       expect(output).not.to.contain('Checks not assessed');
       expect(output).to.contain('Optional variation coverage');
-      expect(output).to.contain('Partially assessed: 1 product family assessed');
+      expect(output).to.contain('No issues found in 1 product family; however, other comparisons remain unverified.');
       expect(output).not.to.contain('Information Needed');
     });
 
@@ -240,7 +240,9 @@ describe('operations/agentic-search-readiness/reporting', () => {
       expect(output).to.contain('Review Status: Incomplete');
       expect(output).to.contain('Information Needed');
       expect(output).to.contain('Required identity coverage');
-      expect(output).to.contain('Partially assessed: 3 product definitions assessed');
+      expect(output).to.contain(
+        'No issues found in 3 product definitions; however, other comparisons remain unverified.',
+      );
       expect(output).to.contain('Confirm other IDs.');
       expect(output).to.contain('Confirm other catalogs.');
       expect(reporting.findingRows(value).map((row) => row.error_code)).to.have.members([
