@@ -502,13 +502,15 @@ export const CATEGORY_PRODUCT_UNKNOWN: CheckDefinition = {
 export const CATEGORY_MISSING_UNKNOWN: CheckDefinition = {
   group: 'search_and_selling',
   title: 'Product has no category assignment',
-  description: 'No category assignment was found for a product in the data.',
+  description:
+    'No category assignment was found for the identified product or its related base product, variants, or variation groups in the supplied data.',
   recommendation:
-    'Review whether this product should have a category assignment. Confirm the relevant exports were supplied before changing Business Manager.',
+    'Confirm the relevant exports were supplied, then review whether the identified product or a related product should have a category assignment in Business Manager.',
   errorCode: 'category_missing_unknown',
   steps: [
     'Confirm the relevant catalogs and category assignments were included in the exports.',
-    'Review whether this family should have a category assignment before changing Business Manager.',
+    'Find the product identified in the example in Business Manager. Review its category assignments and those of its related base product, variants, or variation groups.',
+    'Confirm whether a category assignment is intended. An assignment on a related product can satisfy this check; do not assign every variant solely to clear the finding.',
   ],
   reviewPolicy: {
     importance: 'Medium',
