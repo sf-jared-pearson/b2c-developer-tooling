@@ -214,13 +214,15 @@ export const ATTRIBUTE_VALUE_PATTERN_MISMATCH: CheckDefinition = {
 export const ATTRIBUTE_REQUIRED_MISSING: CheckDefinition = {
   group: 'product_setup',
   title: 'Missing Mandatory Product Attribute Value',
-  description: 'A product attribute marked mandatory has no value in the data set.',
+  description: 'A product has no value for an attribute marked as mandatory.',
   recommendation:
-    'Confirm the current attribute definition and original export, then correct an unintended value or constraint. Do not change business requirements solely to clear a finding.',
+    'Review the field value and provide a value, if necessary. Do not change business requirements solely to clear a finding.',
   errorCode: 'attribute_required_missing',
   steps: [
-    'Confirm matching current product and Product metadata exports, then review the example product, locale and attribute in BM, including classification, applicable attribute groups and inherited values. Metadata defaults do not populate missing product data.',
-    'Supply a genuinely required missing value or correct an inaccurate applicability expectation. Do not populate unrelated master and variant fields automatically.',
+    'Find the product in Business Manager.',
+    'Review the attribute listed in the example.',
+    'Review the product with the site owner and confirm whether the attribute should have a value.',
+    'After confirming the attribute requires a value, add the value to the attribute.',
   ],
   reviewPolicy: {
     importance: 'Medium',
