@@ -525,14 +525,13 @@ export const CONTENT_SHORT_DESCRIPTION_COVERAGE: CheckDefinition = {
   group: 'product_information',
   title: 'Missing Description',
   description:
-    'A product is missing a description for a locale. Variant/group inheritance has been taken into account.',
-  recommendation: 'Confirm the product has product details for the locale.',
+    'A product is missing a description. Variant/group inheritance has been taken into account. An empty description may not indicate an error as some sites use a different field for describing a product.',
+  recommendation: 'Confirm the product has product description if needed.',
   errorCode: 'content_short_description_coverage',
   steps: [
-    'Find the product in Business Manager',
-    'Select the indicated locale',
-    'Confirm inheritance and language fallback settings',
-    'After confirming the Description field is empty or only whitespace, fill in the description.',
+    'Find the product in Business Manager.',
+    'Review the product with the site owner and confirm whether the description should be populated.',
+    'After confirming the Description field should have a value and is empty or only whitespace, fill in the description.',
   ],
   reviewPolicy: {
     importance: 'Medium',
@@ -547,14 +546,13 @@ export const CONTENT_LONG_DESCRIPTION_COVERAGE: CheckDefinition = {
   group: 'product_information',
   title: 'Missing Product Details',
   description:
-    'A product is missing product details for a locale. Variant/group inheritance has been taken into account.',
+    'A product is missing product details. Variant/group inheritance has been taken into account. An empty product details field may not indicate an error as some sites use a different field for details of a product.',
   recommendation: 'Confirm the product has product details for the locale.',
   errorCode: 'content_long_description_coverage',
   steps: [
-    'Find the product in Business Manager',
-    'Select the indicated locale',
-    'Confirm inheritance and language fallback settings',
-    'After confirming the Product Details field is empty or only whitespace, fill in the details.',
+    'Find the product in Business Manager.',
+    'Review the product with the site owner and confirm whether the product details should be populated.',
+    'After confirming the Product Details field should have a value and is empty or only whitespace, fill in the details.',
   ],
   reviewPolicy: {
     importance: 'Medium',
