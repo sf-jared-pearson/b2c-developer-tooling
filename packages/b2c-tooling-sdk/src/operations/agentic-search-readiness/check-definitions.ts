@@ -971,12 +971,15 @@ export const VARIATION_DEFINITION_INVALID: CheckDefinition = {
   group: 'product_setup',
   title: 'Variation definitions are empty, repeated or inconsistent',
   description: 'A supplied base product has empty or repeated variation dimension identifiers or allowed-value IDs.',
-  recommendation:
-    "In Business Manager, open the base product's Variations tab and review its local/shared variation attributes. Confirm the original exports are complete and from one snapshot, then correct genuinely empty or repeated dimension identifiers or value definitions.",
+  recommendation: "In Business Manager, open the base product's Variations tab and review the variation attributes.",
   errorCode: 'variation_definition_invalid',
   steps: [
-    "In Business Manager, open the base product's Variations tab and review its local/shared variation attributes.",
-    'Confirm the original exports are complete and from one snapshot, then correct genuinely empty or repeated dimension identifiers or value definitions.',
+    'Confirm the original exports are complete and from one snapshot. If not, export the site again and rerun the checks.',
+    'See the example for the product, failure reason and available identifiers.',
+    'Find the product in Business Manager.',
+    "Open the product's Variations tab.",
+    'Review the variation attributes.',
+    'Correct the missing or repeated identifiers, or invalid value definitions.',
   ],
   reviewPolicy: {
     importance: 'Medium',
