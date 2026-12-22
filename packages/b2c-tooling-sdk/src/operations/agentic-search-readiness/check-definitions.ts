@@ -10,14 +10,15 @@ import type {CheckDefinition} from './model.js';
 
 export const DESCRIPTION_EQUALS_NAME: CheckDefinition = {
   group: 'product_information',
-  title: 'Description only repeats the product name',
-  description: "A product description repeats the product's name in the same locale.",
-  recommendation:
-    'Review the description field in Business Manager. Update the description to include details about the product.',
+  title: 'Content field only repeats the product name',
+  description: "A product field repeats the product's name in the same locale.",
+  recommendation: 'Review the field in Business Manager and replace the value with details about the product.',
   errorCode: 'description_equals_name',
   steps: [
-    'Find the product in Business Manager and review the description.',
-    'Update the description to include details about the product.',
+    'Find the product in Business Manager.',
+    'Select the indicated locale.',
+    'Review the field listed in the example.',
+    'After confirming the field value, replace the value with details about the product.',
   ],
   reviewPolicy: {
     importance: 'Low',
@@ -30,18 +31,20 @@ export const DESCRIPTION_EQUALS_NAME: CheckDefinition = {
 
 export const CONTENT_PLACEHOLDER: CheckDefinition = {
   group: 'product_information',
-  title: 'Description contains placeholder text',
-  description: 'A product description contains placeholder text.',
-  recommendation: 'Review the description in Business Manager and replace placeholder text.',
+  title: 'Content field contains placeholder text',
+  description: 'A product field contains placeholder text.',
+  recommendation: 'Review the field in Business Manager and replace placeholder text.',
   errorCode: 'content_placeholder',
   steps: [
-    "Open the indicated product and locale's description in Business Manager.",
-    'Replace the placeholder with a description of the product.',
+    'Find the product in Business Manager.',
+    'Select the indicated locale.',
+    'Review the field listed in the example.',
+    'After confirming the field value, replace the placeholder text with a description of the product.',
   ],
   reviewPolicy: {
     importance: 'Medium',
     potentialImpact:
-      "Agentic commerce search uses description text to improve search results. A product with placeholder text doesn't provide useful product detail, which may lower the quality of contextual search results.",
+      "Agentic commerce search uses text fields to improve search results. A product with placeholder text doesn't provide useful product detail, which may lower the quality of contextual search results.",
     actionKind: 'review_in_bm',
   },
   blocking: false,
@@ -49,19 +52,24 @@ export const CONTENT_PLACEHOLDER: CheckDefinition = {
 
 export const CONTENT_MEDIA_ONLY: CheckDefinition = {
   group: 'product_information',
-  title: 'Description contains media',
-  description: 'A product description contains media without readable text.',
+  title: 'Content field contains only media',
+  description:
+    'A product field contains only media without readable text. The field may contain an HTML block that only has an image or video. Media availability and shopper presentation were not checked.',
   recommendation:
-    'Preview the named description in Business Manager. Confirm the media is intentional and useful and add text only if needed. Media availability and shopper presentation were not checked.',
+    'Review the field for the product in Business Manager. Confirm whether the media is intentional and add text only if needed.',
   errorCode: 'content_media_only',
   steps: [
-    'Preview the indicated description in Business Manager or the storefront and confirm that the referenced media is intentional.',
-    'Add readable text only if the business requires it. This tool does not fetch media or declare media-only content invalid.',
+    'Find the product in Business Manager.',
+    'Select the indicated locale.',
+    'Review the field listed in the example.',
+    'Confirm that the referenced media is intentional.',
+    'Review the product with the site owner and confirm whether the media in the field is intentional and whether descriptive text is needed.',
+    'After confirming the field requires text, add descriptive information about the product to the field.',
   ],
   reviewPolicy: {
     importance: 'Low',
     potentialImpact:
-      "Agentic commerce search uses description text to improve search results. A product with media in the description doesn't provide product detail, which may lower the quality of contextual search results.",
+      "Agentic commerce search uses text fields to improve search results. A product with only media doesn't provide product details, which may lower the quality of contextual search results.",
     actionKind: 'review_in_bm',
   },
   blocking: false,
