@@ -505,7 +505,28 @@ describe('search-readiness native catalog checks', () => {
     products.push(product('1500', {variants: ['1498']}));
     const result = checksById(dataset(products));
     expect(result['variation_graph_cycle'].status).to.equal('failed');
-    expect(result['variation_graph_cycle'].findings[0].count).to.equal(3);
+    expect(result['variation_graph_cycle'].findings).to.deep.equal([
+      {examples: ['1498 > 1499 > 1500 > 1498'], count: 1},
+    ]);
+    expect(result['variation_graph_cycle'].affectedScope!.affectedCount).to.equal(3);
+  });
+
+  it('shows closed cycle chains without incoming products or relationship types', () => {
+    const products = [
+      product('entry', {variants: ['a']}),
+      product('a', {setProducts: ['b']}),
+      product('b', {bundledProducts: ['c']}),
+      product('c', {variationGroups: ['a']}),
+      product('x', {variants: ['y']}),
+      product('y', {variants: ['x']}),
+      product('self', {variants: ['self']}),
+    ];
+    for (const ordered of [products, [...products].reverse()]) {
+      const check = checksById(dataset(ordered))['variation_graph_cycle'];
+      expect(check.findings).to.deep.equal([{examples: ['a > b > c > a', 'x > y > x'], count: 2}]);
+      expect(check.affectedScope!.affectedCount).to.equal(5);
+      expect(check.affectedEntities.map((entity) => entity.productId).sort()).to.deep.equal(['a', 'b', 'c', 'x', 'y']);
+    }
   });
 
   it('does not invent cycles from cross-catalog relationship conflicts', () => {
