@@ -340,8 +340,10 @@ export const LINK_SELF_REFERENCE: CheckDefinition = {
     'Review the identified product(s) and remove all self-references. Ensure product structure represents business intent.',
   errorCode: 'link_self_reference',
   steps: [
-    'Find the product in Business ManagerReview the Variations Products and Variation Groups in the Variations tab.',
-    'Remove any unintended references back to the same product.',
+    'Find the product identified in the example in Business Manager.',
+    "Review the indicated relationship: variants under Variations > Variation Products, variation groups under Variations > Variation Groups, bundle components under Bundles > Bundled Products, or set members on the owning product set's Products tab.",
+    'Confirm that the association is unintended, then lock the owning product for editing.',
+    'For variants or variation groups, select the association and click Unassign. For bundle components or set members, select the association in the corresponding list and click Delete. Do not delete the underlying product.',
   ],
   reviewPolicy: {
     importance: 'High',
