@@ -421,13 +421,15 @@ export const VARIANT_DEFINITION_MISSING: CheckDefinition = {
 export const LINK_COMPONENT_MISSING: CheckDefinition = {
   group: 'product_setup',
   title: 'Bundle or set member definition is missing',
-  description: 'A bundle or set references a product not found in the data set.',
+  description: 'A bundle or product set references a product whose definition is missing from the supplied data set.',
   recommendation:
-    'Confirm the export includes all relevant base/storefront catalogs; then correct all bundles or sets with missing members.',
+    'Confirm the exports include the referenced product before changing bundle or product set membership in Business Manager.',
   errorCode: 'link_component_missing',
   steps: [
-    'Include all relevant base and storefront catalogs before changing product relationships.',
-    'If a referenced product is genuinely absent, correct the bundle or set membership in Business Manager.',
+    'Confirm that all relevant base and storefront catalogs were exported in full.',
+    "Find the owning bundle or product set identified in the example in Business Manager. Review bundle components under Bundles > Bundled Products or set members on the product set's Products tab.",
+    'Confirm whether the referenced product should exist. If it exists but was omitted from the exports, include its definition before reassessing the finding.',
+    'If the membership is unintended, lock the owning bundle or product set for editing, select the association in the corresponding list, and click Delete. Do not delete the underlying product.',
   ],
   reviewPolicy: {
     importance: 'High',
