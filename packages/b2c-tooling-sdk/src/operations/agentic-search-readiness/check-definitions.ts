@@ -503,19 +503,17 @@ export const CATEGORY_MISSING_UNKNOWN: CheckDefinition = {
 export const PRODUCT_NAME_MISSING: CheckDefinition = {
   group: 'product_information',
   title: 'Missing Product Name',
-  description: 'The product name is absent for a locale. Variant inheritance is taken into account..',
+  description: 'A product is missing a name. Variant/group inheritance has been taken into account.',
   recommendation: 'Update product in Business Manager to include a product name.',
   errorCode: 'product_name_missing',
   steps: [
     'Find the product in Business Manager',
-    'Select the indicated locale',
-    'Confirm inheritance and language fallback settings',
     'After confirming the product name is missing, fill in the product name.',
   ],
   reviewPolicy: {
     importance: 'High',
     potentialImpact:
-      'Agentic commerce search uses product name to improve search results. A missing name may lower the quality of contextual search results..',
+      'Agentic commerce search uses product name to improve search results. A missing name may lower the quality of contextual search results.',
     actionKind: 'check_in_bm',
   },
   blocking: false,
@@ -547,7 +545,7 @@ export const CONTENT_LONG_DESCRIPTION_COVERAGE: CheckDefinition = {
   title: 'Missing Product Details',
   description:
     'A product is missing product details. Variant/group inheritance has been taken into account. An empty product details field may not indicate an error as some sites use a different field for details of a product.',
-  recommendation: 'Confirm the product has product details for the locale.',
+  recommendation: 'Confirm the product has product details.',
   errorCode: 'content_long_description_coverage',
   steps: [
     'Find the product in Business Manager.',
