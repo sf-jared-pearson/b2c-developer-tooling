@@ -399,13 +399,16 @@ export const VARIATION_GRAPH_CYCLE: CheckDefinition = {
 export const VARIANT_DEFINITION_MISSING: CheckDefinition = {
   group: 'product_setup',
   title: 'Variant or group definition is missing',
-  description: 'A product has no definition in the supplied data set.',
+  description:
+    'A product references a variant or variation group whose definition is missing from the supplied data set.',
   recommendation:
-    'Confirm the export includes all relevant base/storefront catalogs; then correct a genuinely dangling source reference.',
+    'Confirm the exports include the referenced variant or variation group before changing an association in Business Manager.',
   errorCode: 'variant_definition_missing',
   steps: [
     'Confirm that all relevant base and storefront catalogs were exported in full.',
-    'If the product is still absent from that complete set, correct the genuinely dangling variation or group reference in Business Manager.',
+    'Find the owning product identified in the example in Business Manager. Review variants under Variations > Variation Products or variation groups under Variations > Variation Groups.',
+    'Confirm whether the referenced product should exist. If it exists but was omitted from the exports, include its definition before reassessing the finding.',
+    'If the association is unintended, lock the owning product for editing, select the association, and click Unassign. Do not delete the underlying product.',
   ],
   reviewPolicy: {
     importance: 'High',
