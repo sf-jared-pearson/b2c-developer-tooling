@@ -968,7 +968,7 @@ describe('search-readiness native catalog checks', () => {
         }),
         product('valid', {images: [img({path: 'valid.jpg'})]}),
       ]),
-    )['image_bad_scheme'];
+    )['image_path_invalid'];
 
     expect(result.status).to.equal('failed');
     expect(result.findings).to.deep.equal([
