@@ -187,8 +187,7 @@ describe('operations/agentic-search-readiness/check-definitions', () => {
         group: 'product_information',
         title: 'Content field only repeats the product name',
         description: "A product field repeats the product's name in the same locale.",
-        recommendation:
-          'Review the field in Business Manager and replace the value with details about the product.',
+        recommendation: 'Review the field in Business Manager and replace the value with details about the product.',
         errorCode: 'description_equals_name',
         steps: [
           'Find the product in Business Manager.',

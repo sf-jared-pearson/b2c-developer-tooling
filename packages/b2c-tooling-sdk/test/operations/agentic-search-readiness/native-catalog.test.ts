@@ -935,6 +935,48 @@ describe('search-readiness native catalog checks', () => {
     }
   });
 
+  it('preserves malformed image locales in examples and affected entities', () => {
+    const result = checksById(
+      dataset([
+        product('p', {
+          images: [
+            img({view_type: 'large', locale: 'en-us', path: 'javascript:bad'}),
+            img({view_type: 'large', locale: 'fr-fr', path: 'javascript:bad'}),
+            img({view_type: 'small', path: 'javascript:other'}),
+          ],
+        }),
+        product('valid', {images: [img({path: 'valid.jpg'})]}),
+      ]),
+    )['image_bad_scheme'];
+
+    expect(result.status).to.equal('failed');
+    expect(result.findings).to.deep.equal([
+      {
+        examples: [
+          "catalog/p: view=large, locale=en-us, path='javascript:bad'",
+          "catalog/p: view=large, locale=fr-fr, path='javascript:bad'",
+          "catalog/p: view=small, locale=(unspecified), path='javascript:other'",
+        ],
+        count: 3,
+      },
+    ]);
+    expect(result.affectedScope!.assessedCount).to.equal(2);
+    expect(result.affectedScope!.affectedCount).to.equal(1);
+    expect(result.affectedScope!.locales).to.deep.equal(['en-us', 'fr-fr']);
+    expect(
+      result.affectedEntities.map(({productId, attributeId, locale, source}) => ({
+        productId,
+        attributeId,
+        locale,
+        source,
+      })),
+    ).to.deep.equal([
+      {productId: 'p', attributeId: 'images', locale: '', source: 'catalog.xml'},
+      {productId: 'p', attributeId: 'images', locale: 'en-us', source: 'catalog.xml'},
+      {productId: 'p', attributeId: 'images', locale: 'fr-fr', source: 'catalog.xml'},
+    ]);
+  });
+
   it('treats source sort values as observations, not target configuration', () => {
     const result = checksById(dataset([product('p', {customAttributes: {color: {default: ['blue']}}})]));
     expect(result['sort_attr_missing'].status).to.equal('not_assessed');

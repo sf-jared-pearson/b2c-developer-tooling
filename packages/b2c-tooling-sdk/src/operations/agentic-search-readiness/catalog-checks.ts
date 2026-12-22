@@ -1231,23 +1231,28 @@ export function runCatalogChecks(dataset: Dataset): CheckResult[] {
 
   // IMAGE_PATH_INVALID
   const malformedPaths: string[] = [];
-  const malformedImageProducts: Product[] = [];
-  for (const p of products) {
+  const imageProducts = products.filter((p) => p.images.length > 0);
+  const malformedImageMetrics = definitionMetrics(imageProducts, [], 'images');
+  for (const [index, p] of imageProducts.entries()) {
     for (const image of p.images) {
       const imagePath = image.path ?? '';
       if (isInvalidImagePath(imagePath).invalid) {
-        malformedImageProducts.push(p);
-        malformedPaths.push(`${label(p)}: ${image.view_type ?? '(no view)'} path=${repr(imagePath)}`);
+        malformedPaths.push(
+          `${label(p)}: view=${image.view_type || '(unspecified)'}, locale=${image.locale || '(unspecified)'}, path=${repr(imagePath)}`,
+        );
+        malformedImageMetrics.flag([p.source, index], {
+          productId: p.productId,
+          catalogId: p.catalogId,
+          attributeId: 'images',
+          locale: image.locale ?? '',
+          source: p.source,
+        });
       }
     }
   }
   checks.push(
     create(IMAGE_PATH_INVALID, malformedPaths, {
-      metrics: definitionMetrics(
-        products.filter((p) => p.images.length > 0),
-        malformedImageProducts,
-        'images',
-      ),
+      metrics: malformedImageMetrics,
     }),
   );
 
