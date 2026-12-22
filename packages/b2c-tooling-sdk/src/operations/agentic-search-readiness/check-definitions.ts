@@ -443,12 +443,13 @@ export const LINK_COMPONENT_MISSING: CheckDefinition = {
 export const CATEGORY_DUPLICATE: CheckDefinition = {
   group: 'exports',
   title: 'Category ID is defined more than once',
-  description: 'A catalog ID is found multiple times in the data set.',
-  recommendation: 'Check for overlapping files/snapshots before correcting duplicate native category definitions.',
+  description: 'A category ID is defined more than once within a catalog in the supplied data set.',
+  recommendation:
+    'Check for duplicate files or overlapping snapshots of the same catalog before changing category definitions.',
   errorCode: 'category_duplicate',
   steps: [
     'Check for duplicate files or overlapping snapshots of the same catalog.',
-    'If the duplicate is present in the original catalog, correct the category definitions in Business Manager and export again.',
+    'Use the catalog and category IDs in the example to locate the repeated definitions in the supplied files. Confirm which definition should be retained and provide a single, consistent catalog snapshot.',
   ],
   reviewPolicy: {
     importance: 'Medium',
