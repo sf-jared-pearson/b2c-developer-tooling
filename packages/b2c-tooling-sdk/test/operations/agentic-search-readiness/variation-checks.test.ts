@@ -561,10 +561,10 @@ describe('search-readiness variation checks', () => {
   for (const [attribute, variation, example] of [
     ['color', 'size', null],
     ['', '', 'tshirt: missing attribute-id and variation-attribute-id'],
-    ['', 'size', 'tshirt: missing attribute-id; variation attribute=size'],
-    ['color', '', 'tshirt: missing variation-attribute-id; attribute=color'],
-    ['   ', 'size', 'tshirt: missing attribute-id; variation attribute=size'],
-    ['color', '   ', 'tshirt: missing variation-attribute-id; attribute=color'],
+    ['', 'size', 'tshirt: missing attribute-id; variation-attribute-id=size'],
+    ['color', '', 'tshirt: missing variation-attribute-id; attribute-id=color'],
+    ['   ', 'size', 'tshirt: missing attribute-id; variation-attribute-id=size'],
+    ['color', '   ', 'tshirt: missing variation-attribute-id; attribute-id=color'],
   ] as const) {
     it(`identifies available variation identifiers for attribute=${JSON.stringify(attribute)}, variation=${JSON.stringify(variation)}`, () => {
       const data = dataset([

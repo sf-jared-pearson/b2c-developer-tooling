@@ -105,8 +105,8 @@ function resolveDimensions(
     const variation = raw.variation_attribute_id;
     if (!strip(attribute) || !strip(variation)) {
       let example = `${product.productId}: missing attribute-id and variation-attribute-id`;
-      if (strip(attribute)) example = `${product.productId}: missing variation-attribute-id; attribute=${attribute}`;
-      if (strip(variation)) example = `${product.productId}: missing attribute-id; variation attribute=${variation}`;
+      if (strip(attribute)) example = `${product.productId}: missing variation-attribute-id; attribute-id=${attribute}`;
+      if (strip(variation)) example = `${product.productId}: missing attribute-id; variation-attribute-id=${variation}`;
       findings.push(example);
       continue;
     }
