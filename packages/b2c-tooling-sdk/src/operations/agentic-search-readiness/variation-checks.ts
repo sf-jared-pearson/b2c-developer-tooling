@@ -241,7 +241,7 @@ export function createResult(
   const exclusionNotes =
     exclusions.length > 0
       ? [
-          `Excluded ${exclusions.length} base-product ${exclusions.length === 1 ? 'family' : 'families'} (examples: ${sortedStrings(exclusions).slice(0, 10).map(repr).join(', ')}): missing variation definitions are reported by variation_attribute_missing; their comparisons remain unverified.`,
+          `Excluded ${exclusions.length} base-product ${exclusions.length === 1 ? 'family' : 'families'} (examples: ${sortedStrings(exclusions).slice(0, 10).map(repr).join(', ')}): missing variation definitions are reported by ${VARIATION_ATTRIBUTE_MISSING.errorCode}; they are not compared here.`,
         ]
       : [];
   if (exclusions.length > 0 && metrics.assessed.size === 0) missing.push(...exclusionNotes);

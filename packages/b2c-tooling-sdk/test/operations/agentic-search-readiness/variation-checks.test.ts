@@ -208,6 +208,8 @@ describe('search-readiness variation checks', () => {
       expect(check.affected_scope.excluded_count, key).to.equal(1);
       expect(check.affected_scope.scope_notes.join(' '), key).to.include('variation_attribute_missing');
       expect(check.affected_scope.scope_notes.join(' '), key).to.include('incomplete');
+      expect(check.affected_scope.scope_notes.join(' '), key).to.include('they are not compared here.');
+      expect(check.affected_scope.scope_notes.join(' '), key).not.to.include('remain unverified');
     }
     const missing = result['variation_attribute_missing']?.toJson();
     expect(missing, 'registered missing-definition check').not.to.equal(undefined);

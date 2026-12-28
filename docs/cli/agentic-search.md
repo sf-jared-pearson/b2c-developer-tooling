@@ -10,7 +10,7 @@ Commands for preparing B2C Commerce data for Agentic Commerce Search.
 The `agentic-search readiness` commands are in beta. Their output, the report format, and the checks they run can change between minor releases.
 :::
 
-The `agentic-search readiness` commands review a site's downloaded Business Manager exports before Agentic Commerce Search onboarding. They check product IDs, online and searchable flags, product links and variations, categories, content, images, prices, inventory, activation dates, custom attributes, and search refinement and sorting settings: 59 checks in rules version 1.2.0.
+The `agentic-search readiness` commands review a site's downloaded Business Manager exports before Agentic Commerce Search onboarding. They check product IDs, online and searchable flags, product links and variations, categories, content, images, prices, inventory, activation dates, custom attributes, and search refinement and sorting settings: 60 checks in rules version 1.2.0.
 
 The review runs locally on the files you supply. It needs no credentials or instance, makes no network requests, and changes nothing. It reads the exports as Business Manager writes them: catalog, price book, and inventory list XML (`.xml` or `.xml.gz`), and site archives (`.zip`) from Site Import & Export or [`b2c job export`](./jobs.md#b2c-job-export).
 
