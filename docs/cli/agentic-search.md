@@ -131,12 +131,12 @@ Each check can be in one of the following states:
 
 | Status | Description |
 |---|---|
-| **passed** | The check processed all comparison units (eg. products, variants, etc) in the data set and successfully validated all. |
+| **passed** | The check processed all comparison units (for example, products or variants) in the data set and successfully validated all. |
 | **failed** | One or more units in the data set failed with a blocking finding. |
 | **to review** | One or more units in the data set failed with a non-blocking finding. | 
 | **partial** | One or more units passed but one or more units could not be checked due to a data gap or missing business decision. |
-| **not assessed** | The check was unable to check all units due to a data gap or missing business decision. Not assessed does not mean that the check passed or failed. |
-| **not applicable** | The check did not execute because the it was not applicable against the data set. |
+| **not assessed** | The check could not check any units due to a data gap or missing business decision. Not assessed does not mean that the check passed or failed. |
+| **not applicable** | The check did not run because it was not applicable against the data set. |
 
 
 ### Exit Codes
