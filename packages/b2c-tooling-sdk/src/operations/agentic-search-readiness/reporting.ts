@@ -287,6 +287,14 @@ const SINGULAR_UNITS: Record<string, string> = {
   'price entries': 'price entry',
 };
 
+/** The assessed portion of a partial check, without implying complete coverage. */
+export function partialAssessmentSummary(scope: ReportScopeInput): string {
+  const assessed = scope.assessed_count ?? 0;
+  const unit = UNIT_LABELS[scope.unit ?? ''] ?? 'entities';
+  const label = assessed === 1 ? (SINGULAR_UNITS[unit] ?? unit) : unit;
+  return `No issues found in ${grouped(assessed)} ${label}; however, other comparisons remain unverified.`;
+}
+
 /**
  * How much of the data a flagged check affects, as the report states it:
  * a title such as `12 of 340 products checked (3.53%)` and a note on
@@ -407,12 +415,8 @@ function missingSection(result: ReportInput): string {
   const item = (check: ReportCheckInput): string => {
     let inputs = unique(check.missing_inputs ?? []);
     if (!inputs.length) inputs = ['Confirm the complete exports and intended setup for the selected site.'];
-    const assessed = check.affected_scope?.assessed_count ?? 0;
-    const unit = UNIT_LABELS[check.affected_scope?.unit ?? ''] ?? 'entities';
     const partial =
-      check.status === 'partial'
-        ? `<p>No issues found in ${grouped(assessed)} ${escapeHtml(assessed === 1 ? (SINGULAR_UNITS[unit] ?? unit) : unit)}; however, other comparisons remain unverified.</p>`
-        : '';
+      check.status === 'partial' ? `<p>${escapeHtml(partialAssessmentSummary(check.affected_scope ?? {}))}</p>` : '';
     return (
       `<li><strong>${escapeHtml(check.title === undefined ? 'Check not completed' : check.title)}</strong>` +
       partial +

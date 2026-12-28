@@ -153,13 +153,38 @@ describe('agentic-search readiness show', () => {
     expect(output()).to.include('Checks: 1 failed, 1 to review, 1 passed, 1 partially assessed');
     expect(output()).to.include('Partially assessed: 1');
     expect(output()).not.to.include('Not assessed: 1');
-    expect(output()).to.include('partially assessed: 2 product families');
+    expect(output()).to.include(
+      '  variation_definition_invalid          Variation definitions [No issues found in 2 product families; however, other comparisons remain unverified.]',
+    );
+    expect(output()).to.include(
+      "      needs: Review product 'incomplete' and provide the variation attribute definitions.",
+    );
+    expect(output()).not.to.include('stopped by');
     expect(output()).not.to.include('how much else was compared is not reported');
     stdout.resetHistory();
     await (await createCommand(tmp, {check: 'variation_definition_invalid'})).run();
     expect(output()).to.include('Status: partially assessed');
     expect(output()).not.to.include('Assessed: 2 product families');
     expect(output()).not.to.include('How much else the check compared is not reported');
+  });
+
+  it('keeps required markers and missing-input formatting for a partially assessed family', async () => {
+    const report = sampleReport();
+    const check = report.checks[3];
+    check.status = 'partial';
+    check.affected_scope.unit = 'product_families';
+    check.affected_scope.assessed_count = 1;
+    check.missing_inputs = ["Review product 'incomplete'.", 'Supply remaining definitions.'];
+    report.review_scope.required_check_ids.push(check.error_code);
+    fs.writeFileSync(path.join(tmp, 'results.json'), JSON.stringify(report));
+
+    await (await createCommand(tmp)).run();
+
+    expect(output()).to.include(
+      '[required for this review; No issues found in 1 product family; however, other comparisons remain unverified.]',
+    );
+    expect(output()).to.include("      needs: Review product 'incomplete'. (and 1 more)");
+    expect(output()).not.to.include('stopped by');
   });
 
   it('does not infer partial status from an assessed count', async () => {

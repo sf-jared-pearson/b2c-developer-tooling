@@ -10,6 +10,7 @@ import {BaseCommand} from '@salesforce/b2c-tooling-sdk/cli';
 import {
   affectedExtent,
   findingRows,
+  partialAssessmentSummary,
   readReport,
   type ReadinessReport,
   type ReportCheck,
@@ -196,14 +197,11 @@ export default class AgenticSearchReadinessShow extends BaseCommand<typeof Agent
       for (const check of unassessed) {
         const markers: string[] = [];
         if (required.has(check.error_code)) markers.push('required for this review');
-        const assessed = check.affected_scope.assessed_count ?? 0;
-        if (check.status === 'partial')
-          markers.push(`partially assessed: ${assessed} ${safe(check.affected_scope.unit.replaceAll('_', ' '))}`);
         const named = check.missing_inputs.filter((input) => NAMED_ITEM.test(input)).length;
-        if (named > 0) {
-          markers.push(
-            `stopped by ${plural(named, 'named item')}${check.status === 'partial' ? '; other comparisons remain unverified' : '; how much else was compared is not reported'}`,
-          );
+        if (check.status === 'partial') {
+          markers.push(safe(partialAssessmentSummary(check.affected_scope)));
+        } else if (named > 0) {
+          markers.push(`stopped by ${plural(named, 'named item')}; how much else was compared is not reported`);
         }
         const marker = markers.length > 0 ? ` [${markers.join('; ')}]` : '';
         ux.stdout(`  ${check.error_code.padEnd(37)} ${safe(check.title)}${marker}`);
