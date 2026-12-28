@@ -89,7 +89,6 @@ export default class AgenticSearchReadinessShow extends BaseCommand<typeof Agent
   private printCheck(report: ReadinessReport, check: ReportCheck, directory: string): void {
     const row = findingRows(report).find((item) => item.error_code === check.error_code);
     const scope = check.affected_scope;
-    const partial = check.status === 'partial';
     ux.stdout(`${safe(check.error_code)}: ${safe(check.title)}`);
     ux.stdout(`Status: ${STATUS_LABELS[check.status] ?? safe(check.status)} · ${safe(check.priority)}`);
     if (check.customer_advice.importance) ux.stdout(`Importance: ${safe(check.customer_advice.importance)}`);
@@ -135,10 +134,7 @@ export default class AgenticSearchReadinessShow extends BaseCommand<typeof Agent
       }
       const named = missing.filter((input) => NAMED_ITEM.test(input)).length;
       if (named > 0) {
-        ux.stdout(
-          `${named} of ${plural(missing.length, 'missing input')} name specific items that stopped the check. ` +
-            (partial ? 'Other comparisons remain unverified.' : 'How much else the check compared is not reported.'),
-        );
+        ux.stdout(`${named} of ${plural(missing.length, 'missing input')} name specific items that stopped the check.`);
       }
     }
     if (scope.scope_notes.length > 0) {
